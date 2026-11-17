@@ -1,0 +1,391 @@
+{
+  "schema": "finops.workload-requests/v1",
+  "synthetic": true,
+  "generated_by": "scripts/generate_synthetic_usage.py",
+  "seed": 20261117,
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "checkout-api",
+        "namespace": "checkout",
+        "labels": {
+          "finops.team": "checkout",
+          "app.kubernetes.io/name": "checkout-api"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 6,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "checkout-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "api",
+                "resources": {
+                  "requests": {
+                    "cpu": "1000m",
+                    "memory": "1Gi"
+                  },
+                  "limits": {
+                    "cpu": "1000m",
+                    "memory": "1Gi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "checkout-worker",
+        "namespace": "checkout",
+        "labels": {
+          "finops.team": "checkout",
+          "app.kubernetes.io/name": "checkout-worker"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "checkout-worker"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "worker",
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "labels": {
+          "finops.team": "payments",
+          "app.kubernetes.io/name": "payments-api"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 4,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "payments-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "api",
+                "resources": {
+                  "requests": {
+                    "cpu": "2000m",
+                    "memory": "2Gi"
+                  },
+                  "limits": {
+                    "cpu": "2000m",
+                    "memory": "2Gi"
+                  }
+                }
+              },
+              {
+                "name": "sidecar",
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "payments-ledger",
+        "namespace": "payments",
+        "labels": {
+          "finops.team": "payments",
+          "app.kubernetes.io/name": "payments-ledger"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "payments-ledger"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "ledger",
+                "resources": {
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "search-api",
+        "namespace": "search",
+        "labels": {
+          "finops.team": "search",
+          "app.kubernetes.io/name": "search-api"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 8,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "search-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "api",
+                "resources": {
+                  "requests": {
+                    "cpu": "1500m",
+                    "memory": "3Gi"
+                  },
+                  "limits": {
+                    "cpu": "1500m",
+                    "memory": "3Gi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "search-indexer",
+        "namespace": "search",
+        "labels": {
+          "finops.team": "search",
+          "app.kubernetes.io/name": "search-indexer"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "search-indexer"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "indexer",
+                "resources": {
+                  "requests": {
+                    "cpu": "2000m",
+                    "memory": "4Gi"
+                  },
+                  "limits": {
+                    "cpu": "2000m",
+                    "memory": "4Gi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "identity-api",
+        "namespace": "identity",
+        "labels": {
+          "finops.team": "identity",
+          "app.kubernetes.io/name": "identity-api"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "identity-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "api",
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "observability",
+        "labels": {
+          "finops.team": "platform",
+          "app.kubernetes.io/name": "prometheus"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "prometheus"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "prometheus",
+                "resources": {
+                  "requests": {
+                    "cpu": "1000m",
+                    "memory": "2Gi"
+                  },
+                  "limits": {
+                    "cpu": "1000m",
+                    "memory": "2Gi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "wiki",
+        "namespace": "internal-tools",
+        "labels": {
+          "finops.team": "internal-tools",
+          "app.kubernetes.io/name": "wiki"
+        },
+        "annotations": {
+          "finops.example/synthetic": "true"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "wiki"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "wiki"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
