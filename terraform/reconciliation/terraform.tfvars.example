@@ -1,0 +1,23 @@
+# Plan-only example. Both switches are false so an accidental `terraform apply`
+# is a no-op.
+enabled              = false
+acknowledge_billable = false
+
+name_prefix = "finops-ext"
+region      = "us-east-1"
+
+# These three refer to resources created by the baseline finops-eks-poc stack.
+cur_database          = "finops_cur"
+cur_table             = "cur_data"
+athena_workgroup_name = "finops-poc-wg"
+
+# Must be globally unique when enabled.
+allocation_bucket = "replace-with-a-unique-bucket-name"
+allocation_prefix = "opencost-allocation"
+
+kms_key_arn = null
+
+tags = {
+  project = "opencost-allocation-extension"
+  layer   = "reconciliation"
+}
