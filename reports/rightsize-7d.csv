@@ -1,0 +1,11 @@
+namespace,workload,container,current_cpu_cores,p95_cpu_cores,cpu_utilization_pct,recommended_cpu_cores,cpu_delta_cores,current_mem_gib,p95_mem_gib,mem_utilization_pct,recommended_mem_gib,mem_delta_gib,action,confidence,samples_cpu,samples_mem,expected_samples,monthly_savings_usd,monthly_extra_usd,included_in_totals,reason
+checkout,checkout-api,api,1.0,0.294,29.4,0.34,0.66,1.0,0.4259,42.59,0.5,0.5,reduce,ok,168,168,168,16.78,0.0,True,
+checkout,checkout-worker,worker,0.5,0.2194,43.89,0.26,0.24,0.5,0.2646,52.91,0.3125,0.1875,reduce,ok,168,168,168,6.12,0.0,True,
+identity,identity-api,api,0.5,0.0202,4.04,0.03,0.47,0.5,0.0914,18.28,0.125,0.375,reduce,ok,168,168,168,12.01,0.0,True,
+internal-tools,wiki,wiki,0.0,0.0525,,,0.0,0.0,0.1522,,,0.0,skip,ok,101,101,168,0.0,0.0,False,missing_request
+observability,prometheus,prometheus,1.0,0.5743,57.43,0.67,0.33,2.0,1.6177,80.89,1.875,0.125,reduce,ok,168,168,168,8.0,0.0,True,
+payments,payments-api,api,2.0,0.9434,47.17,1.09,0.91,2.0,1.2703,63.51,1.46875,0.5312,reduce,ok,168,168,168,22.64,0.0,True,
+payments,payments-api,sidecar,0.1,0.1876,187.61,0.22,-0.12,0.125,0.1918,153.41,0.25,-0.125,increase,ok,168,168,168,0.0,3.16,True,
+payments,payments-ledger,ledger,0.25,0.1725,69.01,0.2,0.05,0.25,0.2174,86.96,0.25,0.0,reduce,ok,168,168,168,1.15,0.0,True,
+search,search-api,api,1.5,0.3766,25.11,0.44,1.06,3.0,1.113,37.1,1.28125,1.7188,reduce,ok,168,168,168,29.78,0.0,True,
+search,search-indexer,indexer,2.0,1.1023,55.11,1.27,0.73,4.0,3.246,81.15,3.75,0.25,reduce,ok,168,168,168,17.62,0.0,True,
