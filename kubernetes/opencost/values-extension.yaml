@@ -1,0 +1,66 @@
+# Helm values OVERLAY for the allocation extension.
+#
+# Apply AFTER the baseline values so Helm's recursive map merge keeps the
+# baseline price book and only changes the Prometheus wiring:
+#
+#   helm repo add opencost https://opencost.github.io/opencost-helm-chart
+#   helm upgrade --install opencost opencost/opencost -n opencost --create-namespace \
+#     -f ../finops-eks-poc/kubernetes/opencost/helm-values.yaml \
+#     -f kubernetes/opencost/values-extension.yaml
+#
+# This file deliberately does not restate the whole baseline. Values that are
+# absent here are inherited.
+opencost:
+  exporter:
+    defaultClusterId: "finops-poc-use1"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+
+  # Chart 2.x puts the ServiceMonitor toggle under opencost.metrics. The
+  # baseline's top-level `serviceMonitor` key is the legacy 1.x location and is
+  # ignored by 2.x. Keep the baseline's standalone servicemonitor.yaml as a
+  # fallback for clusters that do not let the chart create the resource.
+  metrics:
+    serviceMonitor:
+      enabled: true
+      additionalLabels:
+        release: kube-prometheus-stack
+      scrapeInterval: 60s
+      scrapeTimeout: 30s
+
+  ui:
+    enabled: false
+
+  # Use the platform Prometheus. Running the chart's internal Prometheus in
+  # addition would double-scrape cAdvisor and split the allocation history.
+  prometheus:
+    internal:
+      enabled: false
+    external:
+      enabled: true
+      # kube-prometheus-stack's operator-managed service. Replace if your
+      # Prometheus service name or namespace differs.
+      url: "http://prometheus-operated.monitoring.svc:9090"
+
+  # Keep the baseline price book. These values match
+  # pricing/price-list.yaml and finops-eks-poc/docs/assumptions.md.
+  customPricing:
+    enabled: true
+    costModel:
+      description: "finops-poc us-east-1 on-demand + spot (extension)"
+      CPU: 0.031611
+      RAM: 0.004237
+      spotCPU: 0.011064
+      spotRAM: 0.001483
+      GPU: 0.95
+      storage: 0.0001388889
+
+# The baseline's top-level serviceMonitor block is inherited but is a no-op on
+# chart 2.x; the effective configuration is under opencost.metrics.serviceMonitor
+# above. Remove this comment if you pin an older chart where the legacy key is
+# still read.
