@@ -1,0 +1,176 @@
+# Idle-cost and request-overhang recording rules.
+#
+# Idle is a cluster property: node cost that no container allocation consumed.
+# It has no namespace owner. Namespace "waste" is a different metric: requested
+# cost that the namespace owns but did not use. Do not add them together.
+#
+# Depends on pod:container_total_hourly_cost:node from allocation.yaml and on
+# the baseline cluster:node_hourly_cost:sum rule.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: opencost-idle-extension
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/part-of: finops
+    app.kubernetes.io/component: idle
+spec:
+  groups:
+    - name: opencost.extension.idle
+      interval: 60s
+      rules:
+        - record: cluster:idle_hourly_cost:sum
+          expr: |
+            clamp_min(
+              cluster:node_hourly_cost:sum - cluster:allocated_hourly_cost:sum,
+              0
+            )
+
+        - record: cluster:idle_monthly_cost:sum
+          expr: |
+            cluster:idle_hourly_cost:sum * 730
+
+        - record: cluster:idle_share:ratio
+          expr: |
+            cluster:idle_hourly_cost:sum
+            / clamp_min(cluster:node_hourly_cost:sum, 0.0001)
+
+        # Karpenter nodes carry karpenter.sh/nodepool. The zero-fill in the
+        # subtraction keeps a pool with no pods visible as fully idle.
+        - record: nodepool:node_hourly_cost:sum
+          expr: |
+            sum by (nodepool) (
+              node_total_hourly_cost
+              * on(node) group_left(nodepool)
+              label_replace(
+                max by (node, label_karpenter_sh_nodepool) (
+                  kube_node_labels{label_karpenter_sh_nodepool!=""}
+                ),
+                "nodepool", "$1", "label_karpenter_sh_nodepool", "(.*)"
+              )
+            )
+
+        - record: nodepool:allocated_hourly_cost:sum
+          expr: |
+            sum by (nodepool) (
+              pod:container_total_hourly_cost:node
+              * on(node) group_left(nodepool)
+              label_replace(
+                max by (node, label_karpenter_sh_nodepool) (
+                  kube_node_labels{label_karpenter_sh_nodepool!=""}
+                ),
+                "nodepool", "$1", "label_karpenter_sh_nodepool", "(.*)"
+              )
+            )
+
+        - record: nodepool:idle_hourly_cost:sum
+          expr: |
+            nodepool:node_hourly_cost:sum
+            - (
+              nodepool:allocated_hourly_cost:sum
+              or (nodepool:node_hourly_cost:sum * 0)
+            )
+
+        - record: nodetype:node_hourly_cost:sum
+          expr: |
+            sum by (instance_type) (
+              node_total_hourly_cost
+              * on(node) group_left(instance_type)
+              label_replace(
+                max by (node, label_node_kubernetes_io_instance_type) (
+                  kube_node_labels{label_node_kubernetes_io_instance_type!=""}
+                ),
+                "instance_type", "$1", "label_node_kubernetes_io_instance_type", "(.*)"
+              )
+            )
+
+        - record: nodetype:allocated_hourly_cost:sum
+          expr: |
+            sum by (instance_type) (
+              pod:container_total_hourly_cost:node
+              * on(node) group_left(instance_type)
+              label_replace(
+                max by (node, label_node_kubernetes_io_instance_type) (
+                  kube_node_labels{label_node_kubernetes_io_instance_type!=""}
+                ),
+                "instance_type", "$1", "label_node_kubernetes_io_instance_type", "(.*)"
+              )
+            )
+
+        - record: nodetype:idle_hourly_cost:sum
+          expr: |
+            nodetype:node_hourly_cost:sum
+            - (
+              nodetype:allocated_hourly_cost:sum
+              or (nodetype:node_hourly_cost:sum * 0)
+            )
+
+    - name: opencost.extension.namespace-waste
+      interval: 60s
+      rules:
+        # Used cost is an approximation: requested cost scaled by the
+        # utilization ratio. A missing ratio is treated as zero usage, which
+        # overstates waste rather than hiding it.
+        - record: namespace:used_cpu_hourly_cost:sum
+          expr: |
+            clamp_min(
+              namespace:container_cpu_hourly_cost:sum
+              * clamp_max(
+                  (
+                    namespace:cpu_request_utilization:ratio
+                    or (namespace:container_cpu_hourly_cost:sum * 0)
+                  ),
+                  1
+                ),
+              0
+            )
+
+        - record: namespace:used_memory_hourly_cost:sum
+          expr: |
+            clamp_min(
+              namespace:container_memory_hourly_cost:sum
+              * clamp_max(
+                  (
+                    namespace:memory_request_utilization:ratio
+                    or (namespace:container_memory_hourly_cost:sum * 0)
+                  ),
+                  1
+                ),
+              0
+            )
+
+        - record: namespace:used_total_hourly_cost:sum
+          expr: |
+            namespace:used_cpu_hourly_cost:sum
+            + namespace:used_memory_hourly_cost:sum
+
+        - record: namespace:waste_hourly_cost:sum
+          expr: |
+            clamp_min(
+              namespace:container_total_hourly_cost:sum
+              - namespace:used_total_hourly_cost:sum,
+              0
+            )
+
+        - record: namespace:waste_monthly_cost:sum
+          expr: |
+            namespace:waste_hourly_cost:sum * 730
+
+    - name: opencost.extension.idle-alerts
+      interval: 60s
+      rules:
+        - alert: FinOpsClusterIdleShareHigh
+          expr: |
+            cluster:idle_share:ratio > 0.3
+          for: 6h
+          labels:
+            severity: warning
+            finops_layer: idle
+          annotations:
+            summary: "More than 30% of node cost is idle"
+            description: >-
+              Idle share is {{ $value | humanizePercentage }} for 6 hours. This is
+              a consolidation or node-pool sizing signal, not a namespace
+              rightsizing signal. Check Karpenter limits and consolidation policy.
+            runbook: "docs/01-allocation-and-idle.md#idle-is-high"

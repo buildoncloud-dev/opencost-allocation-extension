@@ -1,0 +1,188 @@
+# Allocation recording rules for the extension pack.
+#
+# These rules are additive to
+# finops-eks-poc/kubernetes/opencost/recording-rules.yaml. They do not redefine
+# any baseline record name. The baseline answers "what did the namespace
+# request"; this file answers "who owns it, by precedence" and "how much of the
+# cluster is actually attributed".
+#
+# Metric names below are OpenCost exporter and kube-state-metrics names already
+# used by the baseline. If your OpenCost version drops the `node` label, change
+# the `on(node)` joins in both files; a silent join failure produces zero-dollar
+# dashboards.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: opencost-allocation-extension
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/part-of: finops
+    app.kubernetes.io/component: allocation
+spec:
+  groups:
+    - name: opencost.extension.pod-cost
+      interval: 60s
+      rules:
+        - record: pod:container_cpu_hourly_cost:sum
+          expr: |
+            sum by (namespace, pod) (
+              container_cpu_allocation
+              * on(node) group_left()
+              node_cpu_hourly_cost
+            )
+
+        - record: pod:container_memory_hourly_cost:sum
+          expr: |
+            sum by (namespace, pod) (
+              (container_memory_allocation_bytes / 1024 / 1024 / 1024)
+              * on(node) group_left()
+              node_ram_hourly_cost
+            )
+
+        - record: pod:container_total_hourly_cost:sum
+          expr: |
+            pod:container_cpu_hourly_cost:sum
+            + pod:container_memory_hourly_cost:sum
+
+        # Node label is retained so idle can be split by node pool and type.
+        # This is the only pod-level series in the pack; do not add more
+        # without checking cardinality against your cluster.
+        - record: pod:container_total_hourly_cost:node
+          expr: |
+            sum by (namespace, pod, node) (
+              (container_cpu_allocation * on(node) group_left() node_cpu_hourly_cost)
+              +
+              (
+                (container_memory_allocation_bytes / 1024 / 1024 / 1024)
+                * on(node) group_left()
+                node_ram_hourly_cost
+              )
+            )
+
+    - name: opencost.extension.team-attribution
+      interval: 60s
+      rules:
+        # Attribution precedence: pod label first.
+        - record: pod:container_total_hourly_cost:team_labeled
+          expr: |
+            pod:container_total_hourly_cost:sum
+            * on(namespace, pod) group_left(team)
+            label_replace(
+              max by (namespace, pod, label_finops_team) (
+                kube_pod_labels{label_finops_team!=""}
+              ),
+              "team", "$1", "label_finops_team", "(.*)"
+            )
+
+        # Pods without a pod-level team label fall back to the namespace label.
+        - record: pod:container_total_hourly_cost:namespace_fallback
+          expr: |
+            (
+              pod:container_total_hourly_cost:sum
+              unless on(namespace, pod)
+              max by (namespace, pod) (kube_pod_labels{label_finops_team!=""})
+            )
+            * on(namespace) group_left(team)
+            label_replace(
+              max by (namespace, label_finops_team) (
+                kube_namespace_labels{label_finops_team!=""}
+              ),
+              "team", "$1", "label_finops_team", "(.*)"
+            )
+
+        # The two sets are disjoint by construction, so `or` cannot double count.
+        - record: pod:container_total_hourly_cost:attributed
+          expr: |
+            pod:container_total_hourly_cost:team_labeled
+            or
+            pod:container_total_hourly_cost:namespace_fallback
+
+        - record: team:container_total_hourly_cost:attributed
+          expr: |
+            sum by (team) (pod:container_total_hourly_cost:attributed)
+
+        - record: team:container_total_monthly_cost:attributed
+          expr: |
+            team:container_total_hourly_cost:attributed * 730
+
+    - name: opencost.extension.labels
+      interval: 60s
+      rules:
+        # Namespace label dimensions. This is a slicing view; team ownership is
+        # the precedence-aware series above, not this one.
+        - record: label:container_total_hourly_cost:sum
+          expr: |
+            sum by (namespace, team, env, cost_center) (
+              pod:container_total_hourly_cost:sum
+              * on(namespace) group_left(team, env, cost_center)
+              label_replace(
+                label_replace(
+                  label_replace(
+                    max by (namespace, label_finops_team, label_finops_env, label_finops_cost_center) (
+                      kube_namespace_labels
+                    ),
+                    "team", "$1", "label_finops_team", "(.*)"
+                  ),
+                  "env", "$1", "label_finops_env", "(.*)"
+                ),
+                "cost_center", "$1", "label_finops_cost_center", "(.*)"
+              )
+            )
+
+        - record: env:container_total_hourly_cost:sum
+          expr: |
+            sum by (env) (label:container_total_hourly_cost:sum)
+
+        - record: workload:container_total_hourly_cost:sum
+          expr: |
+            sum by (namespace, workload) (
+              pod:container_total_hourly_cost:sum
+              * on(namespace, pod) group_left(workload)
+              label_replace(
+                max by (namespace, pod, label_app_kubernetes_io_name) (
+                  kube_pod_labels{label_app_kubernetes_io_name!=""}
+                ),
+                "workload", "$1", "label_app_kubernetes_io_name", "(.*)"
+              )
+            )
+
+    - name: opencost.extension.coverage
+      interval: 60s
+      rules:
+        - record: cluster:container_hourly_cost:sum
+          expr: |
+            sum(pod:container_total_hourly_cost:sum) or vector(0)
+
+        - record: cluster:allocated_hourly_cost:sum
+          expr: |
+            sum(team:container_total_hourly_cost:attributed) or vector(0)
+
+        - record: cluster:unallocated_hourly_cost:sum
+          expr: |
+            cluster:container_hourly_cost:sum
+            - cluster:allocated_hourly_cost:sum
+
+        - record: cluster:allocation_coverage:ratio
+          expr: |
+            cluster:allocated_hourly_cost:sum
+            / clamp_min(cluster:container_hourly_cost:sum, 0.0001)
+
+    - name: opencost.extension.alerts
+      interval: 60s
+      rules:
+        - alert: FinOpsAllocationCoverageLow
+          expr: |
+            cluster:allocation_coverage:ratio < 0.9
+          for: 30m
+          labels:
+            severity: warning
+            finops_layer: allocation
+          annotations:
+            summary: "Less than 90% of pod cost is attributed to a team"
+            description: >-
+              Allocation coverage is {{ $value | humanizePercentage }}. Team totals
+              are understated until the missing finops.team labels are fixed. Check
+              namespaces with no finops.team label and pods that bypass the label
+              policy.
+            runbook: "docs/01-allocation-and-idle.md#coverage-is-low"

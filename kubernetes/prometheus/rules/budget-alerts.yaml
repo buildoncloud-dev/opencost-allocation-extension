@@ -1,0 +1,410 @@
+# GENERATED FILE - DO NOT EDIT.
+# Source: config/budgets.yaml
+# Regenerate: python scripts/render_budget_rules.py
+#
+# OpenCost cost series are USD/hour gauges. Daily spend is computed with
+# avg_over_time(...[1d]) * 24, never with increase().
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: opencost-budget-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/part-of: finops
+    app.kubernetes.io/component: budget-guardrail
+spec:
+  groups:
+  - name: opencost.extension.budget.constants
+    interval: 60s
+    rules:
+    - record: team:budget_monthly_usd:sum
+      expr: vector(1200)
+      labels:
+        team: checkout
+        budget_period: monthly
+        currency: USD
+        finops_layer: budget
+    - record: team:budget_monthly_usd:sum
+      expr: vector(1400)
+      labels:
+        team: payments
+        budget_period: monthly
+        currency: USD
+        finops_layer: budget
+    - record: team:budget_monthly_usd:sum
+      expr: vector(900)
+      labels:
+        team: search
+        budget_period: monthly
+        currency: USD
+        finops_layer: budget
+    - record: team:budget_monthly_usd:sum
+      expr: vector(450)
+      labels:
+        team: identity
+        budget_period: monthly
+        currency: USD
+        finops_layer: budget
+    - record: team:budget_monthly_usd:sum
+      expr: vector(550)
+      labels:
+        team: platform
+        budget_period: monthly
+        currency: USD
+        finops_layer: budget
+    - record: team:budget_monthly_usd:sum
+      expr: vector(120)
+      labels:
+        team: internal-tools
+        budget_period: monthly
+        currency: USD
+        finops_layer: budget
+  - name: opencost.extension.budget.recording
+    interval: 60s
+    rules:
+    - record: team:budget_utilization:ratio
+      expr: |-
+        team:container_total_monthly_cost:attributed
+        / on(team)
+        team:budget_monthly_usd:sum
+    - record: team:budget_remaining_usd:sum
+      expr: team:budget_monthly_usd:sum - on(team) team:container_total_monthly_cost:attributed
+    - record: team:budget_projected_overage_usd:sum
+      expr: clamp_min(team:container_total_monthly_cost:attributed - on(team) team:budget_monthly_usd:sum, 0)
+    - record: team:daily_cost_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed[1d]) * 24
+  - name: opencost.extension.budget.baseline
+    interval: 60s
+    rules:
+    - record: team:daily_cost_baseline_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed{team="checkout"}[7d] offset 1d) * 24
+      labels:
+        team: checkout
+    - record: team:daily_cost_baseline_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed{team="payments"}[7d] offset 1d) * 24
+      labels:
+        team: payments
+    - record: team:daily_cost_baseline_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed{team="search"}[7d] offset 1d) * 24
+      labels:
+        team: search
+    - record: team:daily_cost_baseline_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed{team="identity"}[7d] offset 1d) * 24
+      labels:
+        team: identity
+    - record: team:daily_cost_baseline_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed{team="platform"}[7d] offset 1d) * 24
+      labels:
+        team: platform
+    - record: team:daily_cost_baseline_usd:sum
+      expr: avg_over_time(team:container_total_hourly_cost:attributed{team="internal-tools"}[7d] offset 1d) * 24
+      labels:
+        team: internal-tools
+  - name: opencost.extension.budget.alerts
+    interval: 60s
+    rules:
+    - alert: FinOpsTeamBudgetWarning
+      expr: team:budget_utilization:ratio{team="checkout"} > 0.8
+      for: 6h
+      labels:
+        severity: warning
+        team: checkout
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team checkout is projected to exceed 80% of its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $1,200 budget (warning at 80%). This is a 730-hour projection, not calendar month-to-date spend.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamBudgetExceeded
+      expr: team:budget_utilization:ratio{team="checkout"} > 1
+      for: 15m
+      labels:
+        severity: critical
+        team: checkout
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team checkout is projected to exceed its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $1,200 budget. Confirm with the current CUR chargeback before acting; this alert uses the OpenCost run rate.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamDailySpendSpike
+      expr: |-
+        (team:daily_cost_usd:sum{team="checkout"} > 1.6 * team:daily_cost_baseline_usd:sum{team="checkout"})
+        and
+        (team:daily_cost_usd:sum{team="checkout"} > 20)
+      for: 30m
+      labels:
+        severity: warning
+        team: checkout
+        finops_layer: budget
+        budget_period: daily
+      annotations:
+        summary: Team checkout daily spend is above its 7-day baseline
+        description: Daily cost {{ printf "%.2f" $value }} USD is more than 1.6x the baseline and above the 20 USD floor. Check for new replicas, node scaling, or a traffic event.
+        runbook: docs/02-budget-alerts.md#daily-spike
+    - alert: FinOpsTeamBudgetWarning
+      expr: team:budget_utilization:ratio{team="payments"} > 0.8
+      for: 6h
+      labels:
+        severity: warning
+        team: payments
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team payments is projected to exceed 80% of its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $1,400 budget (warning at 80%). This is a 730-hour projection, not calendar month-to-date spend.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamBudgetExceeded
+      expr: team:budget_utilization:ratio{team="payments"} > 1
+      for: 15m
+      labels:
+        severity: critical
+        team: payments
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team payments is projected to exceed its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $1,400 budget. Confirm with the current CUR chargeback before acting; this alert uses the OpenCost run rate.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamDailySpendSpike
+      expr: |-
+        (team:daily_cost_usd:sum{team="payments"} > 1.5 * team:daily_cost_baseline_usd:sum{team="payments"})
+        and
+        (team:daily_cost_usd:sum{team="payments"} > 25)
+      for: 30m
+      labels:
+        severity: warning
+        team: payments
+        finops_layer: budget
+        budget_period: daily
+      annotations:
+        summary: Team payments daily spend is above its 7-day baseline
+        description: Daily cost {{ printf "%.2f" $value }} USD is more than 1.5x the baseline and above the 25 USD floor. Check for new replicas, node scaling, or a traffic event.
+        runbook: docs/02-budget-alerts.md#daily-spike
+    - alert: FinOpsTeamBudgetWarning
+      expr: team:budget_utilization:ratio{team="search"} > 0.8
+      for: 6h
+      labels:
+        severity: warning
+        team: search
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team search is projected to exceed 80% of its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $900 budget (warning at 80%). This is a 730-hour projection, not calendar month-to-date spend.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamBudgetExceeded
+      expr: team:budget_utilization:ratio{team="search"} > 1
+      for: 15m
+      labels:
+        severity: critical
+        team: search
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team search is projected to exceed its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $900 budget. Confirm with the current CUR chargeback before acting; this alert uses the OpenCost run rate.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamDailySpendSpike
+      expr: |-
+        (team:daily_cost_usd:sum{team="search"} > 1.7 * team:daily_cost_baseline_usd:sum{team="search"})
+        and
+        (team:daily_cost_usd:sum{team="search"} > 15)
+      for: 30m
+      labels:
+        severity: warning
+        team: search
+        finops_layer: budget
+        budget_period: daily
+      annotations:
+        summary: Team search daily spend is above its 7-day baseline
+        description: Daily cost {{ printf "%.2f" $value }} USD is more than 1.7x the baseline and above the 15 USD floor. Check for new replicas, node scaling, or a traffic event.
+        runbook: docs/02-budget-alerts.md#daily-spike
+    - alert: FinOpsTeamBudgetWarning
+      expr: team:budget_utilization:ratio{team="identity"} > 0.8
+      for: 6h
+      labels:
+        severity: warning
+        team: identity
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team identity is projected to exceed 80% of its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $450 budget (warning at 80%). This is a 730-hour projection, not calendar month-to-date spend.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamBudgetExceeded
+      expr: team:budget_utilization:ratio{team="identity"} > 1
+      for: 15m
+      labels:
+        severity: critical
+        team: identity
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team identity is projected to exceed its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $450 budget. Confirm with the current CUR chargeback before acting; this alert uses the OpenCost run rate.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamDailySpendSpike
+      expr: |-
+        (team:daily_cost_usd:sum{team="identity"} > 1.6 * team:daily_cost_baseline_usd:sum{team="identity"})
+        and
+        (team:daily_cost_usd:sum{team="identity"} > 8)
+      for: 30m
+      labels:
+        severity: warning
+        team: identity
+        finops_layer: budget
+        budget_period: daily
+      annotations:
+        summary: Team identity daily spend is above its 7-day baseline
+        description: Daily cost {{ printf "%.2f" $value }} USD is more than 1.6x the baseline and above the 8 USD floor. Check for new replicas, node scaling, or a traffic event.
+        runbook: docs/02-budget-alerts.md#daily-spike
+    - alert: FinOpsTeamBudgetWarning
+      expr: team:budget_utilization:ratio{team="platform"} > 0.8
+      for: 6h
+      labels:
+        severity: warning
+        team: platform
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team platform is projected to exceed 80% of its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $550 budget (warning at 80%). This is a 730-hour projection, not calendar month-to-date spend.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamBudgetExceeded
+      expr: team:budget_utilization:ratio{team="platform"} > 1
+      for: 15m
+      labels:
+        severity: critical
+        team: platform
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team platform is projected to exceed its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $550 budget. Confirm with the current CUR chargeback before acting; this alert uses the OpenCost run rate.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamDailySpendSpike
+      expr: |-
+        (team:daily_cost_usd:sum{team="platform"} > 1.5 * team:daily_cost_baseline_usd:sum{team="platform"})
+        and
+        (team:daily_cost_usd:sum{team="platform"} > 10)
+      for: 30m
+      labels:
+        severity: warning
+        team: platform
+        finops_layer: budget
+        budget_period: daily
+      annotations:
+        summary: Team platform daily spend is above its 7-day baseline
+        description: Daily cost {{ printf "%.2f" $value }} USD is more than 1.5x the baseline and above the 10 USD floor. Check for new replicas, node scaling, or a traffic event.
+        runbook: docs/02-budget-alerts.md#daily-spike
+    - alert: FinOpsTeamBudgetWarning
+      expr: team:budget_utilization:ratio{team="internal-tools"} > 0.8
+      for: 6h
+      labels:
+        severity: warning
+        team: internal-tools
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team internal-tools is projected to exceed 80% of its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $120 budget (warning at 80%). This is a 730-hour projection, not calendar month-to-date spend.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamBudgetExceeded
+      expr: team:budget_utilization:ratio{team="internal-tools"} > 1
+      for: 15m
+      labels:
+        severity: critical
+        team: internal-tools
+        finops_layer: budget
+        budget_period: monthly
+      annotations:
+        summary: Team internal-tools is projected to exceed its monthly budget
+        description: Projected monthly run rate is {{ $value | humanizePercentage }} of the $120 budget. Confirm with the current CUR chargeback before acting; this alert uses the OpenCost run rate.
+        runbook: docs/02-budget-alerts.md#alert-response
+    - alert: FinOpsTeamDailySpendSpike
+      expr: |-
+        (team:daily_cost_usd:sum{team="internal-tools"} > 1.8 * team:daily_cost_baseline_usd:sum{team="internal-tools"})
+        and
+        (team:daily_cost_usd:sum{team="internal-tools"} > 3)
+      for: 30m
+      labels:
+        severity: warning
+        team: internal-tools
+        finops_layer: budget
+        budget_period: daily
+      annotations:
+        summary: Team internal-tools daily spend is above its 7-day baseline
+        description: Daily cost {{ printf "%.2f" $value }} USD is more than 1.8x the baseline and above the 3 USD floor. Check for new replicas, node scaling, or a traffic event.
+        runbook: docs/02-budget-alerts.md#daily-spike
+  - name: opencost.extension.budget.health
+    interval: 60s
+    rules:
+    - alert: FinOpsBudgetMetricsStale
+      expr: absent(team:budget_utilization:ratio{team="checkout"})
+      for: 1h
+      labels:
+        severity: warning
+        team: checkout
+        finops_layer: budget
+      annotations:
+        summary: Budget metrics are missing for team checkout
+        description: No budget utilization series for this team. Check OpenCost, Prometheus recording rules, and the team label on namespaces/pods.
+        runbook: docs/02-budget-alerts.md#missing-metrics
+    - alert: FinOpsBudgetMetricsStale
+      expr: absent(team:budget_utilization:ratio{team="payments"})
+      for: 1h
+      labels:
+        severity: warning
+        team: payments
+        finops_layer: budget
+      annotations:
+        summary: Budget metrics are missing for team payments
+        description: No budget utilization series for this team. Check OpenCost, Prometheus recording rules, and the team label on namespaces/pods.
+        runbook: docs/02-budget-alerts.md#missing-metrics
+    - alert: FinOpsBudgetMetricsStale
+      expr: absent(team:budget_utilization:ratio{team="search"})
+      for: 1h
+      labels:
+        severity: warning
+        team: search
+        finops_layer: budget
+      annotations:
+        summary: Budget metrics are missing for team search
+        description: No budget utilization series for this team. Check OpenCost, Prometheus recording rules, and the team label on namespaces/pods.
+        runbook: docs/02-budget-alerts.md#missing-metrics
+    - alert: FinOpsBudgetMetricsStale
+      expr: absent(team:budget_utilization:ratio{team="identity"})
+      for: 1h
+      labels:
+        severity: warning
+        team: identity
+        finops_layer: budget
+      annotations:
+        summary: Budget metrics are missing for team identity
+        description: No budget utilization series for this team. Check OpenCost, Prometheus recording rules, and the team label on namespaces/pods.
+        runbook: docs/02-budget-alerts.md#missing-metrics
+    - alert: FinOpsBudgetMetricsStale
+      expr: absent(team:budget_utilization:ratio{team="platform"})
+      for: 1h
+      labels:
+        severity: warning
+        team: platform
+        finops_layer: budget
+      annotations:
+        summary: Budget metrics are missing for team platform
+        description: No budget utilization series for this team. Check OpenCost, Prometheus recording rules, and the team label on namespaces/pods.
+        runbook: docs/02-budget-alerts.md#missing-metrics
+    - alert: FinOpsBudgetMetricsStale
+      expr: absent(team:budget_utilization:ratio{team="internal-tools"})
+      for: 1h
+      labels:
+        severity: warning
+        team: internal-tools
+        finops_layer: budget
+      annotations:
+        summary: Budget metrics are missing for team internal-tools
+        description: No budget utilization series for this team. Check OpenCost, Prometheus recording rules, and the team label on namespaces/pods.
+        runbook: docs/02-budget-alerts.md#missing-metrics
