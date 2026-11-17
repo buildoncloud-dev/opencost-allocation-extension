@@ -1,0 +1,67 @@
+# Budget guardrails for the OpenCost allocation extension.
+#
+# monthly_usd is a team budget, not a contract. The generated alert compares a
+# projected 730-hour run rate against it. Calendar month-to-date actuals come
+# from the CUR reconciliation path, not from Prometheus.
+#
+# warning_pct/critical_pct are percentages of monthly_usd.
+# daily_spike.multiplier is applied to a 7-day daily baseline (offset by 1 day).
+# daily_spike.min_daily_usd prevents noisy alerts on tiny teams.
+schema: finops.budgets/v1
+currency: USD
+period: monthly
+
+teams:
+  - team: checkout
+    monthly_usd: 1200
+    warning_pct: 80
+    critical_pct: 100
+    daily_spike:
+      multiplier: 1.6
+      min_daily_usd: 20
+      baseline_lookback_days: 7
+
+  - team: payments
+    monthly_usd: 1400
+    warning_pct: 80
+    critical_pct: 100
+    daily_spike:
+      multiplier: 1.5
+      min_daily_usd: 25
+      baseline_lookback_days: 7
+
+  - team: search
+    monthly_usd: 900
+    warning_pct: 80
+    critical_pct: 100
+    daily_spike:
+      multiplier: 1.7
+      min_daily_usd: 15
+      baseline_lookback_days: 7
+
+  - team: identity
+    monthly_usd: 450
+    warning_pct: 80
+    critical_pct: 100
+    daily_spike:
+      multiplier: 1.6
+      min_daily_usd: 8
+      baseline_lookback_days: 7
+
+  - team: platform
+    monthly_usd: 550
+    warning_pct: 80
+    critical_pct: 100
+    daily_spike:
+      multiplier: 1.5
+      min_daily_usd: 10
+      baseline_lookback_days: 7
+
+  - team: internal-tools
+    monthly_usd: 120
+    warning_pct: 80
+    critical_pct: 100
+    daily_spike:
+      multiplier: 1.8
+      min_daily_usd: 3
+      baseline_lookback_days: 7

@@ -1,0 +1,118 @@
+# GENERATED FILE - DO NOT EDIT.
+# Source: config/budgets.yaml
+# Regenerate: python scripts/render_budget_rules.py
+#
+# COMPLETE ALERTMANAGER CONFIG EXAMPLE.
+# If you already run Alertmanager, do NOT replace your file with this one:
+# merge the finops routes, receivers, and inhibit_rules. Replacing it will
+# send unrelated alerts to the finops-null receiver.
+# Requires Alertmanager >= 0.26 for the `matchers` syntax.
+
+global:
+  resolve_timeout: 5m
+route:
+  receiver: finops-null
+  group_by:
+  - team
+  - alertname
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+  - matchers:
+    - finops_layer="budget"
+    receiver: finops-null
+    routes:
+    - matchers:
+      - team="checkout"
+      receiver: team-checkout
+      continue: false
+      routes:
+      - matchers:
+        - severity="critical"
+        receiver: finops-pager
+        continue: false
+    - matchers:
+      - team="payments"
+      receiver: team-payments
+      continue: false
+      routes:
+      - matchers:
+        - severity="critical"
+        receiver: finops-pager
+        continue: false
+    - matchers:
+      - team="search"
+      receiver: team-search
+      continue: false
+      routes:
+      - matchers:
+        - severity="critical"
+        receiver: finops-pager
+        continue: false
+    - matchers:
+      - team="identity"
+      receiver: team-identity
+      continue: false
+      routes:
+      - matchers:
+        - severity="critical"
+        receiver: finops-pager
+        continue: false
+    - matchers:
+      - team="platform"
+      receiver: team-platform
+      continue: false
+      routes:
+      - matchers:
+        - severity="critical"
+        receiver: finops-pager
+        continue: false
+    - matchers:
+      - team="internal-tools"
+      receiver: team-internal-tools
+      continue: false
+      routes:
+      - matchers:
+        - severity="critical"
+        receiver: finops-pager
+        continue: false
+receivers:
+- name: finops-null
+- name: finops-pager
+  webhook_configs:
+  - url: https://pager.example.invalid/finops
+    send_resolved: true
+- name: team-checkout
+  webhook_configs:
+  - url: https://alerts.example.invalid/finops/checkout
+    send_resolved: true
+- name: team-payments
+  webhook_configs:
+  - url: https://alerts.example.invalid/finops/payments
+    send_resolved: true
+- name: team-search
+  webhook_configs:
+  - url: https://alerts.example.invalid/finops/search
+    send_resolved: true
+- name: team-identity
+  webhook_configs:
+  - url: https://alerts.example.invalid/finops/identity
+    send_resolved: true
+- name: team-platform
+  webhook_configs:
+  - url: https://alerts.example.invalid/finops/platform
+    send_resolved: true
+- name: team-internal-tools
+  webhook_configs:
+  - url: https://alerts.example.invalid/finops/internal-tools
+    send_resolved: true
+inhibit_rules:
+- source_matchers:
+  - severity="critical"
+  - finops_layer="budget"
+  target_matchers:
+  - severity="warning"
+  - finops_layer="budget"
+  equal:
+  - team

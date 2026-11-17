@@ -1,0 +1,157 @@
+# GENERATED FILE - DO NOT EDIT.
+# Source: config/budgets.yaml
+# Regenerate: python scripts/render_budget_rules.py
+#
+# AlertmanagerConfig is namespaced and merge-safe: the Prometheus Operator
+# combines it with the existing Alertmanager configuration. Apply it in the
+# namespace selected by the Alertmanager CR's alertmanagerConfigSelector.
+
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: finops-budgets
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: finops
+    app.kubernetes.io/component: budget-guardrail
+spec:
+  route:
+    receiver: finops-null
+    groupBy:
+    - team
+    - alertname
+    groupWait: 30s
+    groupInterval: 5m
+    repeatInterval: 4h
+    routes:
+    - matchers:
+      - name: finops_layer
+        value: budget
+        matchType: '='
+      receiver: finops-null
+      routes:
+      - matchers:
+        - name: team
+          value: checkout
+          matchType: '='
+        receiver: team-checkout
+        continue: false
+        routes:
+        - matchers:
+          - name: severity
+            value: critical
+            matchType: '='
+          receiver: finops-pager
+          continue: false
+      - matchers:
+        - name: team
+          value: payments
+          matchType: '='
+        receiver: team-payments
+        continue: false
+        routes:
+        - matchers:
+          - name: severity
+            value: critical
+            matchType: '='
+          receiver: finops-pager
+          continue: false
+      - matchers:
+        - name: team
+          value: search
+          matchType: '='
+        receiver: team-search
+        continue: false
+        routes:
+        - matchers:
+          - name: severity
+            value: critical
+            matchType: '='
+          receiver: finops-pager
+          continue: false
+      - matchers:
+        - name: team
+          value: identity
+          matchType: '='
+        receiver: team-identity
+        continue: false
+        routes:
+        - matchers:
+          - name: severity
+            value: critical
+            matchType: '='
+          receiver: finops-pager
+          continue: false
+      - matchers:
+        - name: team
+          value: platform
+          matchType: '='
+        receiver: team-platform
+        continue: false
+        routes:
+        - matchers:
+          - name: severity
+            value: critical
+            matchType: '='
+          receiver: finops-pager
+          continue: false
+      - matchers:
+        - name: team
+          value: internal-tools
+          matchType: '='
+        receiver: team-internal-tools
+        continue: false
+        routes:
+        - matchers:
+          - name: severity
+            value: critical
+            matchType: '='
+          receiver: finops-pager
+          continue: false
+  receivers:
+  - name: finops-null
+  - name: finops-pager
+    webhookConfigs:
+    - url: https://pager.example.invalid/finops
+      sendResolved: true
+  - name: team-checkout
+    webhookConfigs:
+    - url: https://alerts.example.invalid/finops/checkout
+      sendResolved: true
+  - name: team-payments
+    webhookConfigs:
+    - url: https://alerts.example.invalid/finops/payments
+      sendResolved: true
+  - name: team-search
+    webhookConfigs:
+    - url: https://alerts.example.invalid/finops/search
+      sendResolved: true
+  - name: team-identity
+    webhookConfigs:
+    - url: https://alerts.example.invalid/finops/identity
+      sendResolved: true
+  - name: team-platform
+    webhookConfigs:
+    - url: https://alerts.example.invalid/finops/platform
+      sendResolved: true
+  - name: team-internal-tools
+    webhookConfigs:
+    - url: https://alerts.example.invalid/finops/internal-tools
+      sendResolved: true
+  inhibitRules:
+  - sourceMatchers:
+    - name: severity
+      value: critical
+      matchType: '='
+    - name: finops_layer
+      value: budget
+      matchType: '='
+    targetMatchers:
+    - name: severity
+      value: warning
+      matchType: '='
+    - name: finops_layer
+      value: budget
+      matchType: '='
+    equal:
+    - team
