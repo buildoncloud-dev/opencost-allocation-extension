@@ -1,0 +1,49 @@
+# Stated price list for the rightsizing report.
+#
+# These rates match finops-eks-poc/docs/assumptions.md so the extension does not
+# silently re-price the baseline. They are illustrative public list prices, not
+# a quote, a contracted rate, or a CUR effective rate.
+#
+# Replace the rates and keep the derivation consistent before using the report
+# for chargeback. The script prints the id, date, and source in every report.
+schema: finops.price-list/v1
+id: finops-use1-2026-11
+currency: USD
+region: us-east-1
+effective_date: "2026-11-01"
+source: >-
+  AWS public on-demand list prices, us-east-1, Linux/x86, 2026-11-01 snapshot.
+  Illustrative only; not a quote and not a contracted rate.
+
+derivation:
+  node_type: m6i.2xlarge
+  node_hourly_usd: 0.384
+  allocatable_vcpu: 8
+  allocatable_gib: 32
+  cpu_allocatable_factor: 1.52
+  ram_allocatable_factor: 2.83
+  formula: >-
+    cpu_core_hour_usd = node_hourly_usd / allocatable_vcpu / cpu_allocatable_factor;
+    gib_hour_usd = node_hourly_usd / allocatable_gib / ram_allocatable_factor
+
+rates:
+  cpu_core_hour_usd: 0.031611
+  gib_hour_usd: 0.004237
+
+nodes:
+  - type: m6i.large
+    hourly_usd: 0.096
+    allocatable_vcpu: 2
+    allocatable_gib: 8
+  - type: m6i.xlarge
+    hourly_usd: 0.192
+    allocatable_vcpu: 4
+    allocatable_gib: 16
+  - type: m6i.2xlarge
+    hourly_usd: 0.384
+    allocatable_vcpu: 8
+    allocatable_gib: 32
+  - type: m6i.4xlarge
+    hourly_usd: 0.768
+    allocatable_vcpu: 16
+    allocatable_gib: 64
