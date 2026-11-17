@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.tfplan
+.verify-tmp/
+
+# Generated reports are reproducible, but the synthetic evidence is committed.
+reports/*
+!reports/rightsize-7d.md
+!reports/rightsize-7d.csv
+!reports/.gitkeep
