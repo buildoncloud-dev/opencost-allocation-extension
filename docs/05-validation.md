@@ -149,6 +149,21 @@ Expected: every step prints `PASS`; the rightsizing summary reports 10
 containers, 9 included, 8 reductions, 1 increase, 1 skipped, $114.10/mo upper
 bound, $0.00/mo node-equivalent.
 
+## GenAI chargeback (added 2026-12-05)
+
+| Check | Result |
+|---|---|
+| `python scripts/generate_synthetic_genai_usage.py` | pass: seed 42, 30 days (2026-11-05 .. 2026-12-04), 6 teams x 3 models, 540 records |
+| `python scripts/genai_chargeback.py` | pass: $302.54 over 30 days, $306.75 monthly run-rate, report + CSV written |
+| `python -m unittest discover -s tests` | pass: 32 tests, 8 of them GenAI (pricing split, unpriced-model failure, negative-token rejection, total-equals-parts) |
+| `python scripts/validate_assets.py` | pass: 40 recording rules, 3 dashboards, 97 record references |
+| `promtool check rules` on the GenAI rule file | **not run**: the Docker daemon was not running in this session, so only structural validation was possible |
+
+What this proves: the price list, the usage contract and the cost arithmetic are
+consistent, and an unpriced model fails loudly instead of reporting zero. What it
+does not prove: that Prometheus accepts the expressions (no `promtool` run), that
+the token exporter exists, or that any of these numbers reflect real inference.
+
 ## Not run
 
 | Check | Why |
@@ -158,3 +173,5 @@ bound, $0.00/mo node-equivalent.
 | `kubectl apply` | No cluster |
 | Grafana import/render | No Grafana |
 | Load test of recording rules | No Prometheus; cardinality risk is documented, not measured |
+| `promtool` on `rules/genai.yaml` | Docker daemon unavailable on 2026-12-05 |
+| Any live GenAI gateway / token exporter | None deployed; the usage fixture is synthetic |

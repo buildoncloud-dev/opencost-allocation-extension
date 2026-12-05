@@ -1,0 +1,4334 @@
+{
+  "schema": "finops.genai-usage/v1",
+  "synthetic": true,
+  "generator": "scripts/generate_synthetic_genai_usage.py",
+  "seed": 42,
+  "window": {
+    "start": "2026-11-05",
+    "end": "2026-12-04",
+    "days": 30
+  },
+  "note": "Synthetic token volumes for the chargeback demo. Not telemetry from a real gateway; do not quote these as measured production usage.",
+  "records": [
+    {
+      "date": "2026-11-05",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1890348,
+      "output_tokens": 441081
+    },
+    {
+      "date": "2026-11-05",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 215541,
+      "output_tokens": 74610
+    },
+    {
+      "date": "2026-11-05",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2205625,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-05",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 810320,
+      "output_tokens": 189074
+    },
+    {
+      "date": "2026-11-05",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 444903,
+      "output_tokens": 151918
+    },
+    {
+      "date": "2026-11-05",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 638167,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-05",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2967080,
+      "output_tokens": 696122
+    },
+    {
+      "date": "2026-11-05",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 102155,
+      "output_tokens": 34051
+    },
+    {
+      "date": "2026-11-05",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9232972,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-05",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 581508,
+      "output_tokens": 124609
+    },
+    {
+      "date": "2026-11-05",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 53922,
+      "output_tokens": 17974
+    },
+    {
+      "date": "2026-11-05",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 300578,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-05",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 248865,
+      "output_tokens": 66364
+    },
+    {
+      "date": "2026-11-05",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 160484,
+      "output_tokens": 57952
+    },
+    {
+      "date": "2026-11-05",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 474281,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-05",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 152426,
+      "output_tokens": 45728
+    },
+    {
+      "date": "2026-11-05",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 26980,
+      "output_tokens": 10792
+    },
+    {
+      "date": "2026-11-05",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 92892,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-06",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 2000510,
+      "output_tokens": 466785
+    },
+    {
+      "date": "2026-11-06",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 213808,
+      "output_tokens": 74010
+    },
+    {
+      "date": "2026-11-06",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2664227,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-06",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 964197,
+      "output_tokens": 224979
+    },
+    {
+      "date": "2026-11-06",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 386420,
+      "output_tokens": 131948
+    },
+    {
+      "date": "2026-11-06",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 525583,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-06",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 3027951,
+      "output_tokens": 710403
+    },
+    {
+      "date": "2026-11-06",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 112940,
+      "output_tokens": 37646
+    },
+    {
+      "date": "2026-11-06",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8107190,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-06",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 598372,
+      "output_tokens": 128222
+    },
+    {
+      "date": "2026-11-06",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 67505,
+      "output_tokens": 22501
+    },
+    {
+      "date": "2026-11-06",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 311202,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-06",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 333169,
+      "output_tokens": 88845
+    },
+    {
+      "date": "2026-11-06",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 194886,
+      "output_tokens": 70375
+    },
+    {
+      "date": "2026-11-06",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 455868,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-06",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 175548,
+      "output_tokens": 52664
+    },
+    {
+      "date": "2026-11-06",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 28688,
+      "output_tokens": 11475
+    },
+    {
+      "date": "2026-11-06",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 91686,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-07",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1510090,
+      "output_tokens": 352354
+    },
+    {
+      "date": "2026-11-07",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 203320,
+      "output_tokens": 70380
+    },
+    {
+      "date": "2026-11-07",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2034386,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-07",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 693796,
+      "output_tokens": 161885
+    },
+    {
+      "date": "2026-11-07",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 330146,
+      "output_tokens": 112732
+    },
+    {
+      "date": "2026-11-07",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 376423,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-07",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 1758984,
+      "output_tokens": 412684
+    },
+    {
+      "date": "2026-11-07",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 83176,
+      "output_tokens": 27725
+    },
+    {
+      "date": "2026-11-07",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 6047166,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-07",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 474497,
+      "output_tokens": 101678
+    },
+    {
+      "date": "2026-11-07",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 38536,
+      "output_tokens": 12845
+    },
+    {
+      "date": "2026-11-07",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 207015,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-07",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 235990,
+      "output_tokens": 62930
+    },
+    {
+      "date": "2026-11-07",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 128430,
+      "output_tokens": 46377
+    },
+    {
+      "date": "2026-11-07",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 321726,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-07",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 100735,
+      "output_tokens": 30220
+    },
+    {
+      "date": "2026-11-07",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 20612,
+      "output_tokens": 8245
+    },
+    {
+      "date": "2026-11-07",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 78110,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-08",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1421945,
+      "output_tokens": 331787
+    },
+    {
+      "date": "2026-11-08",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 202660,
+      "output_tokens": 70151
+    },
+    {
+      "date": "2026-11-08",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 1586897,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-08",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 730677,
+      "output_tokens": 170491
+    },
+    {
+      "date": "2026-11-08",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 270238,
+      "output_tokens": 92276
+    },
+    {
+      "date": "2026-11-08",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 430471,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-08",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2293645,
+      "output_tokens": 538124
+    },
+    {
+      "date": "2026-11-08",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 94535,
+      "output_tokens": 31511
+    },
+    {
+      "date": "2026-11-08",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 7271076,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-08",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 559892,
+      "output_tokens": 119976
+    },
+    {
+      "date": "2026-11-08",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 50554,
+      "output_tokens": 16851
+    },
+    {
+      "date": "2026-11-08",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 247355,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-08",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 203052,
+      "output_tokens": 54147
+    },
+    {
+      "date": "2026-11-08",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 112260,
+      "output_tokens": 40538
+    },
+    {
+      "date": "2026-11-08",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 315077,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-08",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 103093,
+      "output_tokens": 30928
+    },
+    {
+      "date": "2026-11-08",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 20158,
+      "output_tokens": 8063
+    },
+    {
+      "date": "2026-11-08",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 78262,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-09",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 2043886,
+      "output_tokens": 476906
+    },
+    {
+      "date": "2026-11-09",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 242653,
+      "output_tokens": 83995
+    },
+    {
+      "date": "2026-11-09",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2534299,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-09",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 866184,
+      "output_tokens": 202109
+    },
+    {
+      "date": "2026-11-09",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 471187,
+      "output_tokens": 160893
+    },
+    {
+      "date": "2026-11-09",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 591112,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-09",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2379927,
+      "output_tokens": 558367
+    },
+    {
+      "date": "2026-11-09",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 109054,
+      "output_tokens": 36351
+    },
+    {
+      "date": "2026-11-09",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9709879,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-09",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 640210,
+      "output_tokens": 137188
+    },
+    {
+      "date": "2026-11-09",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 61827,
+      "output_tokens": 20609
+    },
+    {
+      "date": "2026-11-09",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 342964,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-09",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 289135,
+      "output_tokens": 77102
+    },
+    {
+      "date": "2026-11-09",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 161811,
+      "output_tokens": 58432
+    },
+    {
+      "date": "2026-11-09",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 530601,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-09",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 150514,
+      "output_tokens": 45154
+    },
+    {
+      "date": "2026-11-09",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 25581,
+      "output_tokens": 10232
+    },
+    {
+      "date": "2026-11-09",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 75326,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-10",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1547052,
+      "output_tokens": 360978
+    },
+    {
+      "date": "2026-11-10",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 271928,
+      "output_tokens": 94129
+    },
+    {
+      "date": "2026-11-10",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2652356,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-10",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 874779,
+      "output_tokens": 204115
+    },
+    {
+      "date": "2026-11-10",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 345576,
+      "output_tokens": 118001
+    },
+    {
+      "date": "2026-11-10",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 574429,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-10",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 3064369,
+      "output_tokens": 718948
+    },
+    {
+      "date": "2026-11-10",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 121257,
+      "output_tokens": 40419
+    },
+    {
+      "date": "2026-11-10",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 11111088,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-10",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 790916,
+      "output_tokens": 169482
+    },
+    {
+      "date": "2026-11-10",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 49447,
+      "output_tokens": 16482
+    },
+    {
+      "date": "2026-11-10",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 323837,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-10",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 319624,
+      "output_tokens": 85233
+    },
+    {
+      "date": "2026-11-10",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 182395,
+      "output_tokens": 65865
+    },
+    {
+      "date": "2026-11-10",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 412225,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-10",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 157611,
+      "output_tokens": 47283
+    },
+    {
+      "date": "2026-11-10",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 25804,
+      "output_tokens": 10321
+    },
+    {
+      "date": "2026-11-10",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 87886,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-11",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1770012,
+      "output_tokens": 413003
+    },
+    {
+      "date": "2026-11-11",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 302477,
+      "output_tokens": 104703
+    },
+    {
+      "date": "2026-11-11",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2724736,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-11",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 823338,
+      "output_tokens": 192112
+    },
+    {
+      "date": "2026-11-11",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 410086,
+      "output_tokens": 140029
+    },
+    {
+      "date": "2026-11-11",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 530588,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-11",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2986219,
+      "output_tokens": 700613
+    },
+    {
+      "date": "2026-11-11",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 136006,
+      "output_tokens": 45335
+    },
+    {
+      "date": "2026-11-11",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8810681,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-11",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 735015,
+      "output_tokens": 157503
+    },
+    {
+      "date": "2026-11-11",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 62353,
+      "output_tokens": 20784
+    },
+    {
+      "date": "2026-11-11",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 262506,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-11",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 328351,
+      "output_tokens": 87560
+    },
+    {
+      "date": "2026-11-11",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 182551,
+      "output_tokens": 65921
+    },
+    {
+      "date": "2026-11-11",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 495137,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-11",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 151639,
+      "output_tokens": 45491
+    },
+    {
+      "date": "2026-11-11",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 24606,
+      "output_tokens": 9842
+    },
+    {
+      "date": "2026-11-11",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 84302,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-12",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1488620,
+      "output_tokens": 347344
+    },
+    {
+      "date": "2026-11-12",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 300163,
+      "output_tokens": 103902
+    },
+    {
+      "date": "2026-11-12",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2727215,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-12",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 1007459,
+      "output_tokens": 235073
+    },
+    {
+      "date": "2026-11-12",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 381589,
+      "output_tokens": 130298
+    },
+    {
+      "date": "2026-11-12",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 504511,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-12",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2953816,
+      "output_tokens": 693010
+    },
+    {
+      "date": "2026-11-12",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 139308,
+      "output_tokens": 46436
+    },
+    {
+      "date": "2026-11-12",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8082934,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-12",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 696469,
+      "output_tokens": 149243
+    },
+    {
+      "date": "2026-11-12",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 50694,
+      "output_tokens": 16898
+    },
+    {
+      "date": "2026-11-12",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 328145,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-12",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 328710,
+      "output_tokens": 87656
+    },
+    {
+      "date": "2026-11-12",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 155919,
+      "output_tokens": 56304
+    },
+    {
+      "date": "2026-11-12",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 445995,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-12",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 152689,
+      "output_tokens": 45806
+    },
+    {
+      "date": "2026-11-12",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 27462,
+      "output_tokens": 10985
+    },
+    {
+      "date": "2026-11-12",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 102066,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-13",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1750193,
+      "output_tokens": 408378
+    },
+    {
+      "date": "2026-11-13",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 233024,
+      "output_tokens": 80662
+    },
+    {
+      "date": "2026-11-13",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2433951,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-13",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 974497,
+      "output_tokens": 227382
+    },
+    {
+      "date": "2026-11-13",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 365889,
+      "output_tokens": 124938
+    },
+    {
+      "date": "2026-11-13",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 559330,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-13",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 3063459,
+      "output_tokens": 718734
+    },
+    {
+      "date": "2026-11-13",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 126474,
+      "output_tokens": 42158
+    },
+    {
+      "date": "2026-11-13",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9288302,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-13",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 704429,
+      "output_tokens": 150949
+    },
+    {
+      "date": "2026-11-13",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 51813,
+      "output_tokens": 17271
+    },
+    {
+      "date": "2026-11-13",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 270267,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-13",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 282513,
+      "output_tokens": 75336
+    },
+    {
+      "date": "2026-11-13",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 185722,
+      "output_tokens": 67066
+    },
+    {
+      "date": "2026-11-13",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 406278,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-13",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 134891,
+      "output_tokens": 40467
+    },
+    {
+      "date": "2026-11-13",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 25366,
+      "output_tokens": 10146
+    },
+    {
+      "date": "2026-11-13",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 94247,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-14",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1218265,
+      "output_tokens": 284261
+    },
+    {
+      "date": "2026-11-14",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 223460,
+      "output_tokens": 77351
+    },
+    {
+      "date": "2026-11-14",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2033043,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-14",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 570718,
+      "output_tokens": 133167
+    },
+    {
+      "date": "2026-11-14",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 278497,
+      "output_tokens": 95096
+    },
+    {
+      "date": "2026-11-14",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 477374,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-14",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 1749394,
+      "output_tokens": 410434
+    },
+    {
+      "date": "2026-11-14",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 78086,
+      "output_tokens": 26028
+    },
+    {
+      "date": "2026-11-14",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8242094,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-14",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 538427,
+      "output_tokens": 115377
+    },
+    {
+      "date": "2026-11-14",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 44557,
+      "output_tokens": 14852
+    },
+    {
+      "date": "2026-11-14",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 248054,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-14",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 249907,
+      "output_tokens": 66641
+    },
+    {
+      "date": "2026-11-14",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 119953,
+      "output_tokens": 43316
+    },
+    {
+      "date": "2026-11-14",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 288527,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-14",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 109707,
+      "output_tokens": 32912
+    },
+    {
+      "date": "2026-11-14",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 21880,
+      "output_tokens": 8752
+    },
+    {
+      "date": "2026-11-14",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 66698,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-15",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1461330,
+      "output_tokens": 340977
+    },
+    {
+      "date": "2026-11-15",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 207170,
+      "output_tokens": 71712
+    },
+    {
+      "date": "2026-11-15",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2113739,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-15",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 577415,
+      "output_tokens": 134730
+    },
+    {
+      "date": "2026-11-15",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 296720,
+      "output_tokens": 101319
+    },
+    {
+      "date": "2026-11-15",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 423967,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-15",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2203894,
+      "output_tokens": 517067
+    },
+    {
+      "date": "2026-11-15",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 81856,
+      "output_tokens": 27285
+    },
+    {
+      "date": "2026-11-15",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 6330385,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-15",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 515287,
+      "output_tokens": 110418
+    },
+    {
+      "date": "2026-11-15",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 43734,
+      "output_tokens": 14578
+    },
+    {
+      "date": "2026-11-15",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 207062,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-15",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 204734,
+      "output_tokens": 54595
+    },
+    {
+      "date": "2026-11-15",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 155570,
+      "output_tokens": 56178
+    },
+    {
+      "date": "2026-11-15",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 330590,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-15",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 127134,
+      "output_tokens": 38140
+    },
+    {
+      "date": "2026-11-15",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 22907,
+      "output_tokens": 9163
+    },
+    {
+      "date": "2026-11-15",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 56579,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-16",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 2123535,
+      "output_tokens": 495491
+    },
+    {
+      "date": "2026-11-16",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 291452,
+      "output_tokens": 100887
+    },
+    {
+      "date": "2026-11-16",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2805212,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-16",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 1038142,
+      "output_tokens": 242233
+    },
+    {
+      "date": "2026-11-16",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 461467,
+      "output_tokens": 157574
+    },
+    {
+      "date": "2026-11-16",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 527923,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-16",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2586560,
+      "output_tokens": 606846
+    },
+    {
+      "date": "2026-11-16",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 107633,
+      "output_tokens": 35877
+    },
+    {
+      "date": "2026-11-16",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9161557,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-16",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 588776,
+      "output_tokens": 126166
+    },
+    {
+      "date": "2026-11-16",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 57385,
+      "output_tokens": 19128
+    },
+    {
+      "date": "2026-11-16",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 352413,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-16",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 274641,
+      "output_tokens": 73237
+    },
+    {
+      "date": "2026-11-16",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 198407,
+      "output_tokens": 71647
+    },
+    {
+      "date": "2026-11-16",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 442711,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-16",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 145842,
+      "output_tokens": 43752
+    },
+    {
+      "date": "2026-11-16",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 34939,
+      "output_tokens": 13975
+    },
+    {
+      "date": "2026-11-16",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 106051,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-17",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1836137,
+      "output_tokens": 428432
+    },
+    {
+      "date": "2026-11-17",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 280443,
+      "output_tokens": 97076
+    },
+    {
+      "date": "2026-11-17",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2101744,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-17",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 834133,
+      "output_tokens": 194631
+    },
+    {
+      "date": "2026-11-17",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 479181,
+      "output_tokens": 163622
+    },
+    {
+      "date": "2026-11-17",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 617102,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-17",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2639494,
+      "output_tokens": 619266
+    },
+    {
+      "date": "2026-11-17",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 130712,
+      "output_tokens": 43570
+    },
+    {
+      "date": "2026-11-17",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 7985505,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-17",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 721212,
+      "output_tokens": 154545
+    },
+    {
+      "date": "2026-11-17",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 60061,
+      "output_tokens": 20020
+    },
+    {
+      "date": "2026-11-17",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 338093,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-17",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 263002,
+      "output_tokens": 70134
+    },
+    {
+      "date": "2026-11-17",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 209858,
+      "output_tokens": 75782
+    },
+    {
+      "date": "2026-11-17",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 381978,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-17",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 133034,
+      "output_tokens": 39910
+    },
+    {
+      "date": "2026-11-17",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 31026,
+      "output_tokens": 12410
+    },
+    {
+      "date": "2026-11-17",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 95676,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-18",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1628412,
+      "output_tokens": 379962
+    },
+    {
+      "date": "2026-11-18",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 224421,
+      "output_tokens": 77684
+    },
+    {
+      "date": "2026-11-18",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2737208,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-18",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 817773,
+      "output_tokens": 190813
+    },
+    {
+      "date": "2026-11-18",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 423951,
+      "output_tokens": 144763
+    },
+    {
+      "date": "2026-11-18",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 625786,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-18",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2524394,
+      "output_tokens": 592261
+    },
+    {
+      "date": "2026-11-18",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 123614,
+      "output_tokens": 41204
+    },
+    {
+      "date": "2026-11-18",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9577916,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-18",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 809545,
+      "output_tokens": 173474
+    },
+    {
+      "date": "2026-11-18",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 53611,
+      "output_tokens": 17870
+    },
+    {
+      "date": "2026-11-18",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 323348,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-18",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 271778,
+      "output_tokens": 72474
+    },
+    {
+      "date": "2026-11-18",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 173246,
+      "output_tokens": 62561
+    },
+    {
+      "date": "2026-11-18",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 477813,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-18",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 139199,
+      "output_tokens": 41759
+    },
+    {
+      "date": "2026-11-18",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 28014,
+      "output_tokens": 11205
+    },
+    {
+      "date": "2026-11-18",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 98160,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-19",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1523007,
+      "output_tokens": 355368
+    },
+    {
+      "date": "2026-11-19",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 256095,
+      "output_tokens": 88648
+    },
+    {
+      "date": "2026-11-19",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2830664,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-19",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 1060735,
+      "output_tokens": 247504
+    },
+    {
+      "date": "2026-11-19",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 347013,
+      "output_tokens": 118492
+    },
+    {
+      "date": "2026-11-19",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 538041,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-19",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2380227,
+      "output_tokens": 558438
+    },
+    {
+      "date": "2026-11-19",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 138716,
+      "output_tokens": 46238
+    },
+    {
+      "date": "2026-11-19",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 10802555,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-19",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 795576,
+      "output_tokens": 170480
+    },
+    {
+      "date": "2026-11-19",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 57181,
+      "output_tokens": 19060
+    },
+    {
+      "date": "2026-11-19",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 263036,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-19",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 336044,
+      "output_tokens": 89611
+    },
+    {
+      "date": "2026-11-19",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 193189,
+      "output_tokens": 69762
+    },
+    {
+      "date": "2026-11-19",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 468091,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-19",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 176310,
+      "output_tokens": 52893
+    },
+    {
+      "date": "2026-11-19",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 31662,
+      "output_tokens": 12665
+    },
+    {
+      "date": "2026-11-19",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 74053,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-20",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 2005483,
+      "output_tokens": 467946
+    },
+    {
+      "date": "2026-11-20",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 241221,
+      "output_tokens": 83499
+    },
+    {
+      "date": "2026-11-20",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2541167,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-20",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 1042213,
+      "output_tokens": 243183
+    },
+    {
+      "date": "2026-11-20",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 356021,
+      "output_tokens": 121568
+    },
+    {
+      "date": "2026-11-20",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 516932,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-20",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2232185,
+      "output_tokens": 523705
+    },
+    {
+      "date": "2026-11-20",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 122299,
+      "output_tokens": 40766
+    },
+    {
+      "date": "2026-11-20",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8721430,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-20",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 726417,
+      "output_tokens": 155660
+    },
+    {
+      "date": "2026-11-20",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 64700,
+      "output_tokens": 21566
+    },
+    {
+      "date": "2026-11-20",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 267988,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-20",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 314497,
+      "output_tokens": 83866
+    },
+    {
+      "date": "2026-11-20",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 164706,
+      "output_tokens": 59477
+    },
+    {
+      "date": "2026-11-20",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 448142,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-20",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 171888,
+      "output_tokens": 51566
+    },
+    {
+      "date": "2026-11-20",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 33737,
+      "output_tokens": 13495
+    },
+    {
+      "date": "2026-11-20",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 76790,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-21",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1312857,
+      "output_tokens": 306333
+    },
+    {
+      "date": "2026-11-21",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 179322,
+      "output_tokens": 62073
+    },
+    {
+      "date": "2026-11-21",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 1478297,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-21",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 740881,
+      "output_tokens": 172872
+    },
+    {
+      "date": "2026-11-21",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 322678,
+      "output_tokens": 110182
+    },
+    {
+      "date": "2026-11-21",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 411436,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-21",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2119344,
+      "output_tokens": 497230
+    },
+    {
+      "date": "2026-11-21",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 91674,
+      "output_tokens": 30558
+    },
+    {
+      "date": "2026-11-21",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 6939516,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-21",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 432327,
+      "output_tokens": 92641
+    },
+    {
+      "date": "2026-11-21",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 38118,
+      "output_tokens": 12706
+    },
+    {
+      "date": "2026-11-21",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 256031,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-21",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 257718,
+      "output_tokens": 68724
+    },
+    {
+      "date": "2026-11-21",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 137215,
+      "output_tokens": 49550
+    },
+    {
+      "date": "2026-11-21",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 378153,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-21",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 115841,
+      "output_tokens": 34752
+    },
+    {
+      "date": "2026-11-21",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 19649,
+      "output_tokens": 7859
+    },
+    {
+      "date": "2026-11-21",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 58446,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-22",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1256813,
+      "output_tokens": 293256
+    },
+    {
+      "date": "2026-11-22",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 223008,
+      "output_tokens": 77195
+    },
+    {
+      "date": "2026-11-22",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 1991887,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-22",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 762650,
+      "output_tokens": 177951
+    },
+    {
+      "date": "2026-11-22",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 351660,
+      "output_tokens": 120079
+    },
+    {
+      "date": "2026-11-22",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 403032,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-22",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 1774169,
+      "output_tokens": 416247
+    },
+    {
+      "date": "2026-11-22",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 77130,
+      "output_tokens": 25710
+    },
+    {
+      "date": "2026-11-22",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 7843498,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-22",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 597601,
+      "output_tokens": 128057
+    },
+    {
+      "date": "2026-11-22",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 43483,
+      "output_tokens": 14494
+    },
+    {
+      "date": "2026-11-22",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 234773,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-22",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 197018,
+      "output_tokens": 52538
+    },
+    {
+      "date": "2026-11-22",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 155892,
+      "output_tokens": 56294
+    },
+    {
+      "date": "2026-11-22",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 381799,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-22",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 131786,
+      "output_tokens": 39535
+    },
+    {
+      "date": "2026-11-22",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 25017,
+      "output_tokens": 10006
+    },
+    {
+      "date": "2026-11-22",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 76768,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1492061,
+      "output_tokens": 348147
+    },
+    {
+      "date": "2026-11-23",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 282142,
+      "output_tokens": 97664
+    },
+    {
+      "date": "2026-11-23",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2255008,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 1039584,
+      "output_tokens": 242569
+    },
+    {
+      "date": "2026-11-23",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 454609,
+      "output_tokens": 155232
+    },
+    {
+      "date": "2026-11-23",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 678637,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2890861,
+      "output_tokens": 678240
+    },
+    {
+      "date": "2026-11-23",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 109926,
+      "output_tokens": 36642
+    },
+    {
+      "date": "2026-11-23",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 10482820,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 601240,
+      "output_tokens": 128837
+    },
+    {
+      "date": "2026-11-23",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 68038,
+      "output_tokens": 22679
+    },
+    {
+      "date": "2026-11-23",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 338728,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 270022,
+      "output_tokens": 72006
+    },
+    {
+      "date": "2026-11-23",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 200514,
+      "output_tokens": 72408
+    },
+    {
+      "date": "2026-11-23",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 443569,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-23",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 139480,
+      "output_tokens": 41844
+    },
+    {
+      "date": "2026-11-23",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 33189,
+      "output_tokens": 13275
+    },
+    {
+      "date": "2026-11-23",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 81174,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-24",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1491334,
+      "output_tokens": 347978
+    },
+    {
+      "date": "2026-11-24",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 231276,
+      "output_tokens": 80057
+    },
+    {
+      "date": "2026-11-24",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2251618,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-24",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 1018050,
+      "output_tokens": 237545
+    },
+    {
+      "date": "2026-11-24",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 478912,
+      "output_tokens": 163531
+    },
+    {
+      "date": "2026-11-24",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 552290,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-24",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2732426,
+      "output_tokens": 641069
+    },
+    {
+      "date": "2026-11-24",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 115666,
+      "output_tokens": 38555
+    },
+    {
+      "date": "2026-11-24",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 11145531,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-24",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 709126,
+      "output_tokens": 151955
+    },
+    {
+      "date": "2026-11-24",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 69487,
+      "output_tokens": 23162
+    },
+    {
+      "date": "2026-11-24",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 258456,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-24",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 350803,
+      "output_tokens": 93547
+    },
+    {
+      "date": "2026-11-24",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 159171,
+      "output_tokens": 57478
+    },
+    {
+      "date": "2026-11-24",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 524930,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-24",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 137335,
+      "output_tokens": 41200
+    },
+    {
+      "date": "2026-11-24",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 25770,
+      "output_tokens": 10308
+    },
+    {
+      "date": "2026-11-24",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 87879,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-25",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1948097,
+      "output_tokens": 454556
+    },
+    {
+      "date": "2026-11-25",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 242560,
+      "output_tokens": 83963
+    },
+    {
+      "date": "2026-11-25",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2491764,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-25",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 903701,
+      "output_tokens": 210863
+    },
+    {
+      "date": "2026-11-25",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 393054,
+      "output_tokens": 134213
+    },
+    {
+      "date": "2026-11-25",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 616543,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-25",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2370420,
+      "output_tokens": 556137
+    },
+    {
+      "date": "2026-11-25",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 129019,
+      "output_tokens": 43006
+    },
+    {
+      "date": "2026-11-25",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 7795784,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-25",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 807244,
+      "output_tokens": 172981
+    },
+    {
+      "date": "2026-11-25",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 60830,
+      "output_tokens": 20276
+    },
+    {
+      "date": "2026-11-25",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 323698,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-25",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 326130,
+      "output_tokens": 86968
+    },
+    {
+      "date": "2026-11-25",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 191056,
+      "output_tokens": 68992
+    },
+    {
+      "date": "2026-11-25",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 428003,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-25",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 126778,
+      "output_tokens": 38033
+    },
+    {
+      "date": "2026-11-25",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 31773,
+      "output_tokens": 12709
+    },
+    {
+      "date": "2026-11-25",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 84498,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-26",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1679417,
+      "output_tokens": 391864
+    },
+    {
+      "date": "2026-11-26",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 292574,
+      "output_tokens": 101275
+    },
+    {
+      "date": "2026-11-26",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2589867,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-26",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 835304,
+      "output_tokens": 194904
+    },
+    {
+      "date": "2026-11-26",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 381850,
+      "output_tokens": 130387
+    },
+    {
+      "date": "2026-11-26",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 580212,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-26",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2508646,
+      "output_tokens": 588567
+    },
+    {
+      "date": "2026-11-26",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 111172,
+      "output_tokens": 37057
+    },
+    {
+      "date": "2026-11-26",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8225324,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-26",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 679952,
+      "output_tokens": 145704
+    },
+    {
+      "date": "2026-11-26",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 69511,
+      "output_tokens": 23170
+    },
+    {
+      "date": "2026-11-26",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 319150,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-26",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 343502,
+      "output_tokens": 91600
+    },
+    {
+      "date": "2026-11-26",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 187485,
+      "output_tokens": 67703
+    },
+    {
+      "date": "2026-11-26",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 417753,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-26",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 152588,
+      "output_tokens": 45776
+    },
+    {
+      "date": "2026-11-26",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 24604,
+      "output_tokens": 9841
+    },
+    {
+      "date": "2026-11-26",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 83096,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-27",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1754567,
+      "output_tokens": 409399
+    },
+    {
+      "date": "2026-11-27",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 267486,
+      "output_tokens": 92591
+    },
+    {
+      "date": "2026-11-27",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2533665,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-27",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 888656,
+      "output_tokens": 207353
+    },
+    {
+      "date": "2026-11-27",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 401462,
+      "output_tokens": 137084
+    },
+    {
+      "date": "2026-11-27",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 538159,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-27",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2574902,
+      "output_tokens": 604111
+    },
+    {
+      "date": "2026-11-27",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 137331,
+      "output_tokens": 45777
+    },
+    {
+      "date": "2026-11-27",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 10512404,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-27",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 616762,
+      "output_tokens": 132163
+    },
+    {
+      "date": "2026-11-27",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 51031,
+      "output_tokens": 17010
+    },
+    {
+      "date": "2026-11-27",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 301668,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-27",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 314357,
+      "output_tokens": 83828
+    },
+    {
+      "date": "2026-11-27",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 169320,
+      "output_tokens": 61143
+    },
+    {
+      "date": "2026-11-27",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 501584,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-27",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 163561,
+      "output_tokens": 49068
+    },
+    {
+      "date": "2026-11-27",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 31866,
+      "output_tokens": 12746
+    },
+    {
+      "date": "2026-11-27",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 81078,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-28",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1203777,
+      "output_tokens": 280881
+    },
+    {
+      "date": "2026-11-28",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 161614,
+      "output_tokens": 55943
+    },
+    {
+      "date": "2026-11-28",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 1634657,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-28",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 668958,
+      "output_tokens": 156090
+    },
+    {
+      "date": "2026-11-28",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 346215,
+      "output_tokens": 118220
+    },
+    {
+      "date": "2026-11-28",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 380798,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-28",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 1889937,
+      "output_tokens": 443408
+    },
+    {
+      "date": "2026-11-28",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 94204,
+      "output_tokens": 31401
+    },
+    {
+      "date": "2026-11-28",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 6341226,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-28",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 562110,
+      "output_tokens": 120452
+    },
+    {
+      "date": "2026-11-28",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 44908,
+      "output_tokens": 14969
+    },
+    {
+      "date": "2026-11-28",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 204262,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-28",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 237640,
+      "output_tokens": 63370
+    },
+    {
+      "date": "2026-11-28",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 110969,
+      "output_tokens": 40072
+    },
+    {
+      "date": "2026-11-28",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 367992,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-28",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 123436,
+      "output_tokens": 37031
+    },
+    {
+      "date": "2026-11-28",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 19313,
+      "output_tokens": 7725
+    },
+    {
+      "date": "2026-11-28",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 65681,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-29",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1192480,
+      "output_tokens": 278245
+    },
+    {
+      "date": "2026-11-29",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 227149,
+      "output_tokens": 78628
+    },
+    {
+      "date": "2026-11-29",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 1811636,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-29",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 565703,
+      "output_tokens": 131997
+    },
+    {
+      "date": "2026-11-29",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 279736,
+      "output_tokens": 95519
+    },
+    {
+      "date": "2026-11-29",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 506430,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-29",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 1919436,
+      "output_tokens": 450329
+    },
+    {
+      "date": "2026-11-29",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 99765,
+      "output_tokens": 33255
+    },
+    {
+      "date": "2026-11-29",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 7554836,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-29",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 617211,
+      "output_tokens": 132259
+    },
+    {
+      "date": "2026-11-29",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 46546,
+      "output_tokens": 15515
+    },
+    {
+      "date": "2026-11-29",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 261453,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-29",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 256705,
+      "output_tokens": 68454
+    },
+    {
+      "date": "2026-11-29",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 140474,
+      "output_tokens": 50727
+    },
+    {
+      "date": "2026-11-29",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 364141,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-29",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 112693,
+      "output_tokens": 33808
+    },
+    {
+      "date": "2026-11-29",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 25177,
+      "output_tokens": 10071
+    },
+    {
+      "date": "2026-11-29",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 68663,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-30",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 2057390,
+      "output_tokens": 480057
+    },
+    {
+      "date": "2026-11-30",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 282806,
+      "output_tokens": 97894
+    },
+    {
+      "date": "2026-11-30",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2378118,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-30",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 821978,
+      "output_tokens": 191794
+    },
+    {
+      "date": "2026-11-30",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 372692,
+      "output_tokens": 127260
+    },
+    {
+      "date": "2026-11-30",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 629734,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-30",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2848801,
+      "output_tokens": 668372
+    },
+    {
+      "date": "2026-11-30",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 120920,
+      "output_tokens": 40306
+    },
+    {
+      "date": "2026-11-30",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9933479,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-30",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 643198,
+      "output_tokens": 137828
+    },
+    {
+      "date": "2026-11-30",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 50873,
+      "output_tokens": 16957
+    },
+    {
+      "date": "2026-11-30",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 276858,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-30",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 275345,
+      "output_tokens": 73425
+    },
+    {
+      "date": "2026-11-30",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 168317,
+      "output_tokens": 60781
+    },
+    {
+      "date": "2026-11-30",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 456504,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-11-30",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 130472,
+      "output_tokens": 39141
+    },
+    {
+      "date": "2026-11-30",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 27097,
+      "output_tokens": 10839
+    },
+    {
+      "date": "2026-11-30",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 96283,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-01",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1933759,
+      "output_tokens": 451210
+    },
+    {
+      "date": "2026-12-01",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 219211,
+      "output_tokens": 75881
+    },
+    {
+      "date": "2026-12-01",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2320165,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-01",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 913806,
+      "output_tokens": 213221
+    },
+    {
+      "date": "2026-12-01",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 397568,
+      "output_tokens": 135755
+    },
+    {
+      "date": "2026-12-01",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 536676,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-01",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2525254,
+      "output_tokens": 592463
+    },
+    {
+      "date": "2026-12-01",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 137489,
+      "output_tokens": 45829
+    },
+    {
+      "date": "2026-12-01",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 9787551,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-01",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 749271,
+      "output_tokens": 160558
+    },
+    {
+      "date": "2026-12-01",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 67705,
+      "output_tokens": 22568
+    },
+    {
+      "date": "2026-12-01",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 328684,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-01",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 287081,
+      "output_tokens": 76554
+    },
+    {
+      "date": "2026-12-01",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 147982,
+      "output_tokens": 53437
+    },
+    {
+      "date": "2026-12-01",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 425984,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-01",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 163687,
+      "output_tokens": 49106
+    },
+    {
+      "date": "2026-12-01",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 33817,
+      "output_tokens": 13526
+    },
+    {
+      "date": "2026-12-01",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 104691,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-02",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1747525,
+      "output_tokens": 407756
+    },
+    {
+      "date": "2026-12-02",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 283167,
+      "output_tokens": 98019
+    },
+    {
+      "date": "2026-12-02",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2439858,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-02",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 933453,
+      "output_tokens": 217805
+    },
+    {
+      "date": "2026-12-02",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 368751,
+      "output_tokens": 125915
+    },
+    {
+      "date": "2026-12-02",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 539395,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-02",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2539942,
+      "output_tokens": 595909
+    },
+    {
+      "date": "2026-12-02",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 99653,
+      "output_tokens": 33217
+    },
+    {
+      "date": "2026-12-02",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8939563,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-02",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 745143,
+      "output_tokens": 159673
+    },
+    {
+      "date": "2026-12-02",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 57933,
+      "output_tokens": 19311
+    },
+    {
+      "date": "2026-12-02",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 263824,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-02",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 296478,
+      "output_tokens": 79060
+    },
+    {
+      "date": "2026-12-02",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 155870,
+      "output_tokens": 56286
+    },
+    {
+      "date": "2026-12-02",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 469805,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-02",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 124456,
+      "output_tokens": 37336
+    },
+    {
+      "date": "2026-12-02",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 28855,
+      "output_tokens": 11542
+    },
+    {
+      "date": "2026-12-02",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 92086,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-03",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1493562,
+      "output_tokens": 348497
+    },
+    {
+      "date": "2026-12-03",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 273361,
+      "output_tokens": 94625
+    },
+    {
+      "date": "2026-12-03",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2085244,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-03",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 887590,
+      "output_tokens": 207104
+    },
+    {
+      "date": "2026-12-03",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 343622,
+      "output_tokens": 117334
+    },
+    {
+      "date": "2026-12-03",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 573886,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-03",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2330114,
+      "output_tokens": 546680
+    },
+    {
+      "date": "2026-12-03",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 112519,
+      "output_tokens": 37506
+    },
+    {
+      "date": "2026-12-03",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 10393405,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-03",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 669539,
+      "output_tokens": 143472
+    },
+    {
+      "date": "2026-12-03",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 65443,
+      "output_tokens": 21814
+    },
+    {
+      "date": "2026-12-03",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 335847,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-03",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 273245,
+      "output_tokens": 72865
+    },
+    {
+      "date": "2026-12-03",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 152907,
+      "output_tokens": 55216
+    },
+    {
+      "date": "2026-12-03",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 372140,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-03",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 152128,
+      "output_tokens": 45638
+    },
+    {
+      "date": "2026-12-03",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 35399,
+      "output_tokens": 14159
+    },
+    {
+      "date": "2026-12-03",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 85138,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-04",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "small-chat",
+      "input_tokens": 1897293,
+      "output_tokens": 442701
+    },
+    {
+      "date": "2026-12-04",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "mid-chat",
+      "input_tokens": 286323,
+      "output_tokens": 99111
+    },
+    {
+      "date": "2026-12-04",
+      "team": "checkout",
+      "namespace": "checkout",
+      "model": "embed",
+      "input_tokens": 2531116,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-04",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "small-chat",
+      "input_tokens": 982371,
+      "output_tokens": 229220
+    },
+    {
+      "date": "2026-12-04",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "mid-chat",
+      "input_tokens": 476362,
+      "output_tokens": 162660
+    },
+    {
+      "date": "2026-12-04",
+      "team": "payments",
+      "namespace": "payments",
+      "model": "embed",
+      "input_tokens": 535061,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-04",
+      "team": "search",
+      "namespace": "search",
+      "model": "small-chat",
+      "input_tokens": 2151075,
+      "output_tokens": 504675
+    },
+    {
+      "date": "2026-12-04",
+      "team": "search",
+      "namespace": "search",
+      "model": "mid-chat",
+      "input_tokens": 104982,
+      "output_tokens": 34994
+    },
+    {
+      "date": "2026-12-04",
+      "team": "search",
+      "namespace": "search",
+      "model": "embed",
+      "input_tokens": 8221675,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-04",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "small-chat",
+      "input_tokens": 742703,
+      "output_tokens": 159150
+    },
+    {
+      "date": "2026-12-04",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "mid-chat",
+      "input_tokens": 61381,
+      "output_tokens": 20460
+    },
+    {
+      "date": "2026-12-04",
+      "team": "identity",
+      "namespace": "identity",
+      "model": "embed",
+      "input_tokens": 269540,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-04",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "small-chat",
+      "input_tokens": 321542,
+      "output_tokens": 85744
+    },
+    {
+      "date": "2026-12-04",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "mid-chat",
+      "input_tokens": 197294,
+      "output_tokens": 71245
+    },
+    {
+      "date": "2026-12-04",
+      "team": "platform",
+      "namespace": "platform",
+      "model": "embed",
+      "input_tokens": 396181,
+      "output_tokens": 0
+    },
+    {
+      "date": "2026-12-04",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "small-chat",
+      "input_tokens": 155791,
+      "output_tokens": 46737
+    },
+    {
+      "date": "2026-12-04",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "mid-chat",
+      "input_tokens": 32677,
+      "output_tokens": 13071
+    },
+    {
+      "date": "2026-12-04",
+      "team": "internal-tools",
+      "namespace": "internal-tools",
+      "model": "embed",
+      "input_tokens": 77510,
+      "output_tokens": 0
+    }
+  ]
+}

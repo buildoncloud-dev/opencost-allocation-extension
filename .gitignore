@@ -10,4 +10,6 @@ terraform.tfstate.*
 reports/*
 !reports/rightsize-7d.md
 !reports/rightsize-7d.csv
+!reports/genai-chargeback.md
+!reports/genai-chargeback.csv
 !reports/.gitkeep

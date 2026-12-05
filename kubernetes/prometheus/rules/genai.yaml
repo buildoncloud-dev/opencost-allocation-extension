@@ -1,0 +1,80 @@
+# GenAI token attribution rules for the extension pack.
+#
+# These rules are additive to the OpenCost allocation rules in allocation.yaml
+# and answer a question OpenCost cannot: what did inference cost, by model and by
+# team, in tokens rather than in CPU-hours.
+#
+# Metric contract (produced by a token-counting exporter in front of the
+# inference gateway; see docs/06-genai-chargeback.md):
+#
+#   genai_tokens_total{namespace, team, model, direction}      counter
+#       direction is "input" or "output"; model matches an id in
+#       pricing/genai-price-list.yaml
+#
+#   genai_token_price_usd_per_million{model, direction}        gauge
+#       published from pricing/genai-price-list.yaml, so no price is hard-coded
+#       in PromQL. If this gauge is missing, the cost rules produce no series
+#       rather than a wrong number.
+#
+# If your exporter uses different metric names, change them here once; the
+# dashboard and the alerts read only the recorded rules below.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: opencost-genai-chargeback
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/part-of: finops
+    app.kubernetes.io/component: genai-chargeback
+spec:
+  groups:
+    - name: opencost.extension.genai-tokens
+      interval: 60s
+      rules:
+        - record: genai:tokens_per_second:sum
+          expr: |
+            sum by (namespace, team, model, direction) (
+              rate(genai_tokens_total[5m])
+            )
+
+        - record: genai:token_cost_hourly_usd:sum
+          expr: |
+            sum by (namespace, team, model) (
+              (rate(genai_tokens_total[5m]) / 1000000)
+              * on(model, direction) group_left
+              genai_token_price_usd_per_million
+            ) * 3600
+
+        - record: genai:team_token_cost_monthly_usd:sum
+          expr: |
+            sum by (team) (genai:token_cost_hourly_usd:sum) * 730
+
+        # Token spend as a fraction of the namespace's allocated compute cost.
+        # A namespace at 0.8 spends more on inference than on the pods serving it.
+        - record: genai:share_of_namespace_cost:ratio
+          expr: |
+            sum by (namespace) (genai:token_cost_hourly_usd:sum)
+            /
+            sum by (namespace) (namespace:container_total_hourly_cost:sum)
+
+    - name: opencost.extension.genai-alerts
+      interval: 60s
+      rules:
+        # 3x is an example threshold, not a policy. Retune with the team budget.
+        # The comparison is against the same team's own cost 24 hours earlier,
+        # so a steady expensive workload does not page every day.
+        - alert: GenAITeamSpendSpike
+          expr: |
+            sum by (team) (genai:token_cost_hourly_usd:sum)
+              > 3 * sum by (team) (genai:token_cost_hourly_usd:sum offset 1d)
+          for: 30m
+          labels:
+            severity: warning
+            component: genai-cost
+          annotations:
+            summary: "GenAI token spend for {{ $labels.team }} is more than 3x its level 24h ago"
+            description: >-
+              Hourly token cost for team {{ $labels.team }} is
+              {{ $value | printf "%.2f" }} USD/h. Check for a retry loop, a model
+              upgrade without a budget change, or a prompt that grew.

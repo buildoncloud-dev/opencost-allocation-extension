@@ -21,6 +21,7 @@ list, and an optional CUR reconciliation path.
 | Budget alerts in Alertmanager | Generated `PrometheusRule` plus merge-safe `AlertmanagerConfig` and standalone config, per-team monthly projection and daily spike | `config/budgets.yaml`, generated files under `kubernetes/` | 24 alerts for 6 teams; `promtool` and `amtool` pass; not delivered |
 | Rightsizing: requests vs 7-day usage | p95 usage, headroom, floors, rounding, two savings views, stated price list, low-confidence handling | `scripts/rightsize_7d.py`, `pricing/price-list.yaml`, `reports/rightsize-7d.md` | Executed on synthetic data |
 | Optional AWS reconciliation | Terraform that adds an allocation-export bucket, Glue table, and Athena named queries without recreating the baseline CUR pipeline | `terraform/reconciliation/`, `athena/reconciliation/` | `fmt` and `validate` pass; **no account, plan, or apply** |
+| GenAI token chargeback | Model- and token-level cost attribution: input/output priced separately, attributed to the same teams as compute, one alert on a 3x hourly spike | `pricing/genai-price-list.yaml`, `kubernetes/prometheus/rules/genai.yaml`, `scripts/genai_chargeback.py`, `dashboards/genai-chargeback.json` | Report executed on a 540-record synthetic fixture ($302.54 / 30 days); 32 unit tests pass; rules structurally validated; **no live gateway** |
 
 ## Quick start (no cluster, no AWS account)
 
@@ -40,7 +41,11 @@ python scripts/rightsize_7d.py \
   --out reports/rightsize-7d.csv \
   --markdown reports/rightsize-7d.md
 
-# 4. Run everything, including 24 unit tests and structural validation
+# 4. Build the GenAI token chargeback report (synthetic fixture, committed output)
+python scripts/generate_synthetic_genai_usage.py
+python scripts/genai_chargeback.py
+
+# 5. Run everything, including 32 unit tests and structural validation
 python scripts/verify.py
 ```
 
@@ -102,14 +107,17 @@ opencost-allocation-extension/
 ├── STATUS.md                       # verified / structural / unverified matrix
 ├── config/budgets.yaml             # single source of truth for budget alerts
 ├── pricing/price-list.yaml         # stated rates and node basis
+├── pricing/genai-price-list.yaml   # stated input/output token prices
 ├── kubernetes/
 │   ├── opencost/                   # Helm values overlay
-│   ├── prometheus/rules/           # allocation, idle, generated budget rules
+│   ├── prometheus/rules/           # allocation, idle, genai, generated budget rules
 │   └── alertmanager/               # generated CRD + standalone config
-├── dashboards/                     # build script and two Grafana boards
+├── dashboards/                     # build script and three Grafana boards
 ├── data/synthetic/                 # deterministic fake usage and requests
 ├── scripts/
 │   ├── generate_synthetic_usage.py
+│   ├── generate_synthetic_genai_usage.py
+│   ├── genai_chargeback.py           # token spend by team and model
 │   ├── collect_usage_7d.py         # optional read-only Prometheus collector
 │   ├── rightsize_7d.py
 │   ├── render_budget_rules.py

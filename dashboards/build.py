@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two Grafana dashboards as JSON.
+"""Build the three Grafana dashboards as JSON.
 
 Keeping the boards in Python makes panel ids, grid positions, and datasource
 references consistent. Run this script after changing a panel:
@@ -457,10 +457,93 @@ def idle_dashboard() -> dict[str, Any]:
     )
 
 
+def genai_dashboard() -> dict[str, Any]:
+    panels: list[dict[str, Any]] = [
+        stat(
+            1,
+            "GenAI monthly run-rate",
+            "sum(genai:team_token_cost_monthly_usd:sum)",
+            pos(0, 0, 8, 4),
+            description="730-hour projection of token spend across every team on the token exporter.",
+        ),
+        stat(
+            2,
+            "Token share of compute",
+            "100 * sum(genai:token_cost_hourly_usd:sum) / sum(namespace:container_total_hourly_cost:sum)",
+            pos(8, 0, 8, 4),
+            unit="percent",
+            decimals=1,
+            steps=[
+                {"color": "green", "value": None},
+                {"color": "orange", "value": 25},
+                {"color": "red", "value": 60},
+            ],
+            description="Token spend divided by allocated compute cost. Above 60% the pods are the cheap part.",
+        ),
+        stat(
+            3,
+            "Tokens per second",
+            "sum(genai:tokens_per_second:sum)",
+            pos(16, 0, 8, 4),
+            unit="short",
+            decimals=0,
+            description="Input plus output token rate across all priced models.",
+        ),
+        timeseries(
+            4,
+            "Hourly token cost by model",
+            [target("sum by (model) (genai:token_cost_hourly_usd:sum)", legend="{{model}}")],
+            pos(0, 4, 12, 8),
+            description="Priced with the exporter's price gauge, which is loaded from pricing/genai-price-list.yaml.",
+        ),
+        timeseries(
+            5,
+            "Tokens per second by model and direction",
+            [
+                target(
+                    "sum by (model, direction) (genai:tokens_per_second:sum)",
+                    legend="{{model}} / {{direction}}",
+                )
+            ],
+            pos(12, 4, 12, 8),
+            unit="short",
+            description="Output tokens are usually a small share of volume and a large share of cost.",
+        ),
+        table(
+            6,
+            "Monthly cost by team and model",
+            [target("sum by (team, model) (genai:token_cost_hourly_usd:sum) * 730", instant=True, fmt="table")],
+            pos(0, 12, 12, 9),
+            description="The per-team AI bill, split by model. Join with the allocation board for a combined total.",
+        ),
+        text(
+            7,
+            "Method and caveats",
+            "**Tokens, not compute.** `genai_tokens_total` is a counter from the token exporter; "
+            "`genai_token_price_usd_per_million` is a gauge loaded from `pricing/genai-price-list.yaml`. "
+            "No price is hard-coded in PromQL.\n\n"
+            "**Missing price means missing data.** If the price gauge is absent, the cost panels go "
+            "empty instead of showing $0.00. An unpriced model must never look free.\n\n"
+            "**List prices.** No cached-input, committed-use or batch discount is applied. Treat the "
+            "number as a directional estimate, not an invoice.\n\n"
+            "**Not covered:** fine-tuning storage, vector storage, egress, and the vector database itself.",
+            pos(12, 12, 12, 9),
+        ),
+    ]
+    return dashboard(
+        "GenAI token chargeback by team and model",
+        "finops-ext-genai",
+        "Token-level inference cost: priced with the stated list, attributed to the same teams as compute.",
+        panels,
+        ["finops", "genai", "chargeback"],
+    )
+
+
 def main() -> int:
     outputs = {
         ROOT / "dashboards" / "allocation-by-namespace-team.json": allocation_dashboard(),
         ROOT / "dashboards" / "idle-cost.json": idle_dashboard(),
+        ROOT / "dashboards" / "genai-chargeback.json": genai_dashboard(),
     }
     for path, payload in outputs.items():
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")

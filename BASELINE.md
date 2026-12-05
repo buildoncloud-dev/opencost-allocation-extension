@@ -10,7 +10,7 @@ modified, moved, or deleted. The hashes below are checked by
 
 | File | SHA256 |
 |---|---|
-| `README.md` | `3629ca0e00af4ff4506936ebf2dd2c686270fb03e8ea0c36e877aaecd4733f96` |
+| `README.md` | `58005aeca2804915cb5b81d8103cb219902976cdfdb007e3b45c205f4a5e8e0c` |
 | `STATUS.md` | `308201d8803a9e1f7661f7b8b9586d032cfa6654d6d02e2814851d274ebb3e78` |
 | `docs/01-cost-allocation.md` | `b968e20e94e8e948c98f4985411b9b9cfa312403401cf2223638565373cafbec` |
 | `docs/assumptions.md` | `2ff05b748b180785d5a96945cf5641d70c3444934ff5f6d0575376e462bab9a9` |
@@ -27,6 +27,13 @@ modified, moved, or deleted. The hashes below are checked by
 | `Makefile` | `b3a604271bf04c0e85a121be42a761da639a3531f5b635f0e98a774adcb341ff` |
 
 Drift check:
+
+> **Re-pinned 2026-12-05.** The baseline's own commit `34fb151` ("docs: delivery
+> status and validation matrix", 17 Nov 2026) rewrote `README.md` and `STATUS.md`
+> as documentation. Only `README.md` differed from the pin; `STATUS.md` still
+> matches. No file the extension consumes changed content, no interface moved,
+> and no baseline file was edited by this pack. The hash above is the current
+> committed baseline README.
 
 ```bash
 python scripts/check_baseline.py

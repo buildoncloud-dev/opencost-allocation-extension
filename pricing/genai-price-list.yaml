@@ -1,0 +1,35 @@
+# Stated price list for GenAI token chargeback.
+#
+# Unit prices are USD per one million tokens, split by direction, because input
+# and output tokens are priced differently by every hosted inference provider.
+#
+# These are illustrative public list prices, not a quote, a contracted rate, or
+# an effective rate after committed-use discounts. Replace them with your
+# provider's contracted prices and keep `docs/06-genai-chargeback.md` in step.
+#
+# The same file feeds two consumers:
+#   1. scripts/genai_chargeback.py (offline monthly attribution report)
+#   2. the `genai_token_price_usd_per_million` gauge, which the token exporter
+#      publishes from this list so the Prometheus rules never hard-code a price.
+schema: finops.genai-price-list/v1
+id: genai-use1-2026-12
+currency: USD
+unit: per_million_tokens
+effective_date: "2026-12-01"
+source: >-
+  Illustrative published list prices for hosted chat and embedding models,
+  2026-12 snapshot. Not a quote and not a contracted rate.
+
+models:
+  - id: small-chat
+    provider: example-hosted
+    input_per_million_usd: 0.15
+    output_per_million_usd: 0.60
+  - id: mid-chat
+    provider: example-hosted
+    input_per_million_usd: 3.00
+    output_per_million_usd: 15.00
+  - id: embed
+    provider: example-hosted
+    input_per_million_usd: 0.02
+    output_per_million_usd: 0.00

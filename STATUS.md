@@ -17,17 +17,21 @@ Grafana, or AWS.
 | 4 | Rightsizing report: requests vs 7-day usage, stated price list, savings | Complete (executed on synthetic data) | `scripts/rightsize_7d.py`, `scripts/collect_usage_7d.py`, `scripts/generate_synthetic_usage.py`, `pricing/price-list.yaml`, `reports/rightsize-7d.md`, `reports/rightsize-7d.csv` | 24 tests pass; 10 containers, 9 priced, 8 reductions, 1 increase, 1 skipped; $114.10/mo upper bound, $0.00/mo node-equivalent |
 | 5 | Optional AWS reconciliation path (CUR + Athena) as Terraform, plan-only, marked unverified | Complete (Terraform validated, unverified in AWS) | `terraform/reconciliation/`, `athena/reconciliation/`, `docs/04-aws-reconciliation.md` | `fmt` clean; `init -backend=false` and `validate` pass; **no plan, no apply, no account** |
 | 6 | Extend, do not rebuild the existing K8s cost work | Complete | `BASELINE.md`, `kubernetes/opencost/values-extension.yaml`, `terraform/reconciliation/` | 15 baseline SHA256 hashes unchanged; baseline CUR database/table/workgroup referenced, not recreated |
+| 7 | GenAI token chargeback: per-model, per-team token attribution priced from a stated list | Complete (report executed on synthetic data; rules syntax-validated) | `pricing/genai-price-list.yaml`, `kubernetes/prometheus/rules/genai.yaml`, `scripts/genai_chargeback.py`, `scripts/generate_synthetic_genai_usage.py`, `dashboards/genai-chargeback.json`, `reports/genai-chargeback.md` | Report executed: 540 records, 6 teams, 3 models, $302.54 over 30 days, $306.75/mo run-rate; 8 GenAI unit tests pass inside a 32-test suite; unpriced model fails the run; `promtool` not run (no Docker daemon); **no live gateway** |
 
 ## Verification matrix
 
 | Check | Command | Result |
 |---|---|---|
 | Python compile | `python -m compileall -q scripts tests` | pass |
-| Unit tests | `python -m unittest discover -s tests -v` | pass, 24 tests |
+| Unit tests | `python -m unittest discover -s tests -v` | pass, 32 tests (24 pre-existing + 8 GenAI chargeback) |
 | Budget artifacts current | `python scripts/render_budget_rules.py --check` | pass, 6 teams |
-| Asset validation | `python scripts/validate_assets.py` | pass: 36 unique recording rules, 24 budget alerts, 2 dashboards, 92 record references |
+| Asset validation | `python scripts/validate_assets.py` | pass: 40 unique recording rules, 24 budget alerts, 3 dashboards, 97 record references |
 | Baseline unchanged | `python scripts/check_baseline.py` | pass, 15 files unchanged |
 | Rightsizing | `python scripts/rightsize_7d.py ...` | pass, 10 rows, report written |
+| GenAI chargeback report | `python scripts/genai_chargeback.py` | pass: 540 records, 6 teams, 3 models, $302.54 / 30 days, report + CSV written |
+| GenAI synthetic fixture | `python scripts/generate_synthetic_genai_usage.py` | pass: fixed seed 42, 30 days, 6 teams x 3 models |
+| GenAI PromQL syntax | `promtool check rules` via Docker | **not run** - Docker daemon unavailable in this session; rules validated structurally by `validate_assets.py` only |
 | PromQL syntax | `promtool check rules` via Docker | pass: 17 + 15 + 40 rules |
 | Alertmanager config | `amtool check-config` via Docker | pass: route, 1 inhibition, 8 receivers |
 | Helm render | `helm template` with baseline + overlay | pass: 7 resources, ServiceMonitor at 60s |
@@ -48,6 +52,8 @@ Grafana, or AWS.
 | `data/synthetic/prom_usage_7d.json` | `scripts/generate_synthetic_usage.py`, seed 20261117, 168 hourly points, 10 containers | **SYNTHETIC** |
 | `data/synthetic/workloads_requests.json` | Same generator, matching Deployments/StatefulSets | **SYNTHETIC** |
 | `reports/rightsize-7d.md`, `reports/rightsize-7d.csv` | Generated from the two files above | **SYNTHETIC** |
+| `data/synthetic/genai_usage.json` | `scripts/generate_synthetic_genai_usage.py`, seed 42, 30 days, 6 teams x 3 models | **SYNTHETIC** |
+| `reports/genai-chargeback.md`, `reports/genai-chargeback.csv` | Generated from `genai_usage.json` x `pricing/genai-price-list.yaml` | **SYNTHETIC** |
 
 ## What is not built
 

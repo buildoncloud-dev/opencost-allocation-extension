@@ -3,9 +3,9 @@ TERRAFORM ?= terraform
 PROMETHEUS_IMAGE ?= prom/prometheus:v3.0.0
 ALERTMANAGER_IMAGE ?= prom/alertmanager:v0.27.0
 
-.PHONY: all validate assets test budgets dashboards synthetic rightsize tf-validate promtool amtool verify clean
+.PHONY: all validate assets test budgets dashboards synthetic rightsize genai tf-validate promtool amtool verify clean
 
-all: validate rightsize
+all: validate rightsize genai
 
 validate: assets test
 
@@ -32,6 +32,10 @@ rightsize:
 		--out reports/rightsize-7d.csv \
 		--markdown reports/rightsize-7d.md
 
+genai:
+	$(PYTHON) scripts/generate_synthetic_genai_usage.py
+	$(PYTHON) scripts/genai_chargeback.py
+
 tf-validate:
 	$(TERRAFORM) -chdir=terraform/reconciliation fmt -check -recursive
 	$(TERRAFORM) -chdir=terraform/reconciliation init -backend=false -input=false
@@ -44,7 +48,8 @@ promtool:
 		$(PROMETHEUS_IMAGE) check rules \
 		.verify-tmp/promtool/opencost-allocation-extension.yaml \
 		.verify-tmp/promtool/opencost-idle-extension.yaml \
-		.verify-tmp/promtool/opencost-budget-alerts.yaml
+		.verify-tmp/promtool/opencost-budget-alerts.yaml \
+		.verify-tmp/promtool/opencost-genai-chargeback.yaml
 
 # Optional: real Alertmanager config check. Requires Docker.
 amtool:
